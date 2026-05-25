@@ -1,0 +1,43 @@
+Categoría: Ciencias de la Ingeniería / Medio Ambiente
+
+1.Resumen Ejecutivo
+
+Es un sistema ciberfísico de Edge Computing diseñado para la optimización en tiempo real de plantas de tratamiento de efluentes industriales. Mediante el uso de algoritmos de aprendizaje supervisado ejecutados localmente, el sistema automatiza la dosificación de reactivos y garantiza el cumplimiento estricto de la normativa NOM-001-SEMARNAT-2021, reduciendo los costos operativos y eliminando la dependencia de conectividad a internet en entornos industriales críticos del sur de Tamaulipas.
+
+2. Arquitectura del Sistema (Core Tecnológico)
+El proyecto se fundamenta en una arquitectura de dos núcleos inteligentes que operan sobre un entorno de ejecución local:
+
+A. Motor de Decisiones Basado en ID3 (Interpretatibilidad Técnica)
+Utilizamos el algoritmo ID3 (Iterative Dichotomiser 3) para transformar los datos de las "Pruebas de Jarras" en un árbol de decisión lógico.
+
+Función: Determinar la dosificación óptima de coagulantes y floculantes.
+
+Justificación: A diferencia de las redes neuronales de "caja negra", el ID3 ofrece explicabilidad (XAI). Un ingeniero químico puede auditar la lógica del sistema:
+
+Esto garantiza la confianza del operador y la seguridad del proceso.
+
+B. Clasificador de Cumplimiento mediante KNN (Seguridad Normativa)
+Implementamos el algoritmo KNN (K-Nearest Neighbors) como última barrera de control de calidad.
+
+Función: Clasificar la muestra de salida antes de su descarga en cuerpos receptores (ej. Río Pánuco).
+
+Metodología: El sistema compara el vector de parámetros químicos actuales (pH, DQO, SST, Grasas) contra un dataset histórico de cumplimiento. Si la muestra no se sitúa en el "vecindario" de los parámetros permitidos por la norma, el sistema activa una electroválvula de recirculación.
+
+3.Especificaciones de Implementación y Diseño
+
+Estabilidad Local-First
+En respuesta a la inestabilidad de red en zonas industriales, el sistema corre bajo una arquitectura de Edge Computing. Se utiliza una IA local (modelo ligero tipo Qwen o scripts de Scikit-Learn optimizados) para procesar los datos in-situ, garantizando una latencia de milisegundos y privacidad total de la información operativa.
+Interfaz Humano-Computadora (IHC)
+
+Si pH> 8.5 y Turbidez> 100NTU -> Dosificación=+ 15%
+
+4. Análisis Financiero y Viabilidad (MVP)
+La implementación del Producto Mínimo Viable se estima bajo los siguientes parámetros de costo en Pesos Mexicanos:
+Concepto	Componentes	Costo Estimado (MXN)
+Capa de Hardware	Edge Node (Mini PC/Raspberry Pi), Sensores Industriales (pH, Turb, Cond), Gabinete IP65.	$18,500 - $24,000
+Valor de Desarrollo	Ingeniería de Software (Backend IA, Frontend Minimalista, Integración SQL).	$45,000 - $60,000
+Mantenimiento Anual	Calibración de sondas y reactivos patrón.	$15,000 - $20,000
+Retorno de Inversión (ROI): Se proyecta una reducción del 15% en el desperdicio de reactivos químicos, permitiendo la recuperación de la inversión en hardware en un periodo de 4 a 6 meses en plantas con flujos medianos.
+
+5. Impacto Regional y Sostenibilidad
+El proyecto aborda directamente la crisis hídrica en Tamaulipas. Al optimizar el uso de químicos, no solo se reducen costos, sino que se minimiza la generación de lodos químicos secundarios, alineándose con los principios de la Química Verde y la Industria 4.0.

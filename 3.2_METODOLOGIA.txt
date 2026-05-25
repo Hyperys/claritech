@@ -1,0 +1,31 @@
+3.2 METODOLOGÍA
+
+Se describe la metodología a realizar para el desarrollo del proyecto Claritech, detallando cada una de las fases del sistema ciberfísico mediante secciones cortas y estructuradas de la siguiente manera:
+
+3.2.1 Configuración de sensores y adquisición de datos 
+
+Los sensores fisicoquímicos se seleccionaron y calibraron para medir en tiempo real pH, temperatura, sólidos disueltos totales (TDS) y oxigenación disuelta (OD). En donde, se aseguró la estabilidad y precisión de las lecturas en el efluente.
+
+3.2.2 Diseño y construcción del nodo Edge local 
+
+El nodo de procesamiento se estructuró a partir de una mini PC o Raspberry Pi protegida por un gabinete IP65. Este dispositivo, incluyó la base de datos local y el entorno de ejecución autónomo para operar sin conectividad a internet.
+
+3.2.3 Desarrollo del modelo baseline de dosificación 
+
+El árbol de decisión (ID3/CART) se programó para definir una primera línea de dosificación de reactivos a partir de datos teóricos de jarras. En donde, se establecieron reglas explicables y seguras para recomendar las dosis de coagulantes y floculantes.
+
+3.2.4 Implementación del modelo de aprendizaje continuo 
+
+La red neuronal (MLP) se diseñó para ejecutarse en modo sombra y aprender incrementalmente a partir de los datos ingresados por los operadores. En esta etapa se programó un árbitro que asigna peso dinámico a sus predicciones según su precisión.
+
+3.2.5 Configuración del detector de anomalías 
+
+El autoencoder simétrico se implementó para analizar en tiempo real las combinaciones de parámetros de entrada de agua cruda. Este modelo, incluyó la calibración de un umbral de reconstrucción y la identificación de variables sospechosas.
+
+3.2.6 Desarrollo de la interfaz humana-computadora 
+
+La interfaz web se programó en React y Vite para la visualización en tiempo real de los datos del sistema. En donde, se integraron los paneles de monitoreo de variables, recomendaciones de dosificación y activación de alertas.
+
+3.2.7 Integración y validación del sistema ciberfísico 
+
+Una vez que los modelos de software y el hardware del nodo Edge se finalizaron, se procedió a las pruebas de integración del prototipo. En esta etapa se validó la dosificación de reactivos y el cumplimiento de la norma NOM-001-SEMARNAT-2021. del proyecto
