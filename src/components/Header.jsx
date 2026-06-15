@@ -1,22 +1,24 @@
 import React, { useState } from 'react';
 import { ProfileDropdown } from './ProfileDropdown';
-import { NAV_ITEMS } from '../config/navigation';
 
-export const Header = ({ currentView, onViewChange }) => {
+import { useAuth } from '../context/AuthContext';
+
+export const Header = ({ currentView, onViewChange, onReportIncident, navItems = [] }) => {
+  const { user, logout } = useAuth();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   return (
     <header>
       <div className="header-inner">
         <div className="brand-area" style={{ display: 'flex', alignItems: 'center' }}>
-          <img src="/logo.png" alt="Claritech Logo" className="brand-logo-img" style={{ transform: 'translateY(0px)' }} />
+          <img src="/ORIONLOGOLIGTHMODE.png" alt="Claritech Logo" className="brand-logo-img light-mode-logo" style={{ transform: 'translateY(0px)' }} />
+          <img src="/ORIONLOGODARKMODE.png" alt="Claritech Logo" className="brand-logo-img dark-mode-logo" style={{ transform: 'translateY(0px)' }} />
           <div className="brand-text" style={{ transform: 'translateY(9px)' }}>
-            <span className="brand-rest">LARITECH</span>
           </div>
         </div>
 
         <nav className="nav-links">
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <button
               key={item.id}
               className={currentView === item.id ? 'active' : ''}
@@ -26,7 +28,7 @@ export const Header = ({ currentView, onViewChange }) => {
               <span className="nav-label">{item.label}</span>
             </button>
           ))}
-        </nav >
+        </nav>
 
         <div
           className="user-profile"
@@ -34,16 +36,16 @@ export const Header = ({ currentView, onViewChange }) => {
           onMouseLeave={() => setIsDropdownOpen(false)}
         >
           <div className="user-info" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span className="material-symbols-outlined nav-icon" style={{ fontSize: '20px', color: 'var(--primary-blue)', cursor: 'pointer' }}>
+            <span className="material-symbols-outlined nav-icon" style={{ fontSize: '20px', cursor: 'pointer' }}>
               account_circle
             </span>
             <div className="user-details" style={{ transform: 'translateY(2px)' }}>
-              <span className="user-name">Anna D.</span>
+              <span className="user-name">{user?.name?.split(' ')[0] || user?.username || 'Usuario'}</span>
             </div>
           </div>
 
           {isDropdownOpen && (
-            <ProfileDropdown onClose={() => setIsDropdownOpen(false)} />
+            <ProfileDropdown onClose={() => setIsDropdownOpen(false)} onReportIncident={onReportIncident} />
           )}
         </div>
       </div>

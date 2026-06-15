@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { ProfileDropdown } from './ProfileDropdown';
-import { NAV_ITEMS } from '../config/navigation';
+import { useAuth } from '../context/AuthContext';
 
-export const BottomNav = ({ currentView, onViewChange }) => {
+export const BottomNav = ({ currentView, onViewChange, onReportIncident, navItems = [] }) => {
+  const { user, logout } = useAuth();
   const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   const handleProfileClick = () => {
@@ -15,6 +16,7 @@ export const BottomNav = ({ currentView, onViewChange }) => {
       {isProfileOpen && (
         <ProfileDropdown 
           onClose={() => setIsProfileOpen(false)} 
+          onReportIncident={onReportIncident}
           style={{ 
             position: 'absolute', 
             bottom: '60px', 
@@ -29,7 +31,7 @@ export const BottomNav = ({ currentView, onViewChange }) => {
       <div className="bottom-nav-glass">
         {/* CAPA 2 — Pill blanco sólido (botones de navegación) */}
         <div className="bottom-nav-white-pill">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const isActive = currentView === item.id;
             return (
               <button
@@ -53,7 +55,7 @@ export const BottomNav = ({ currentView, onViewChange }) => {
           onClick={handleProfileClick}
           aria-label="Perfil"
         >
-          <span className="material-symbols-outlined" style={{ fontSize: '28px', color: '#374151' }}>
+          <span className="material-symbols-outlined" style={{ fontSize: '28px', color: 'var(--text-primary)' }}>
             account_circle
           </span>
         </button>

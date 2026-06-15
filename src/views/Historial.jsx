@@ -3,19 +3,24 @@ import { getHistorySessions, exportMLDataAsCSV } from '../db';
 
 export const HistorialView = () => {
   const [sessions, setSessions] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    try {
-      const data = getHistorySessions();
-      setSessions(data);
-    } catch (err) {
-      console.error('Error fetching history:', err);
-    }
+    (async () => {
+      try {
+        const data = await getHistorySessions();
+        setSessions(data);
+      } catch (err) {
+        console.error('Error fetching history:', err);
+      } finally {
+        setLoading(false);
+      }
+    })();
   }, []);
 
-  const handleExportCSV = () => {
+  const handleExportCSV = async () => {
     try {
-      const csvContent = exportMLDataAsCSV();
+      const csvContent = await exportMLDataAsCSV();
       if (!csvContent) {
         alert('No hay datos de entrenamiento (sesiones cerradas) para exportar.');
         return;
@@ -78,7 +83,13 @@ export const HistorialView = () => {
             </tr>
           </thead>
           <tbody>
-            {sessions.length === 0 ? (
+            {loading ? (
+              <tr>
+                <td colSpan="11" style={{ textAlign: 'center', color: 'var(--slate-light)', padding: '24px' }}>
+                  Cargando historial...
+                </td>
+              </tr>
+            ) : sessions.length === 0 ? (
               <tr>
                 <td colSpan="11" style={{ textAlign: 'center', color: 'var(--slate-light)', padding: '24px' }}>
                   No hay registros de dosificación en la base de datos.

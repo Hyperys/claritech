@@ -1,5 +1,4 @@
-/** CLARITECH — DB public API re-export */
-export { initDB, persist, getDB } from './database';
+/** CLARITECH — DB public API re-export (v2.0) */
 export {
   // Operators
   getOperators,
@@ -7,7 +6,6 @@ export {
   // Chemicals
   getChemicalsByType,
   getAllChemicals,
-  getChemicalIdByName,
   // Sessions
   openSession,
   closeSession,
@@ -21,4 +19,34 @@ export {
   getMLTrainingData,
   exportMLDataAsCSV,
   getStats,
+  // ML Pipeline integration
+  getPipelinePrediction,
+  registerJarraFeedback,
+  // Audit Logs (Phase 2)
+  getAuditLogs,
+  countAuditLogs,
+  // Tickets / Incidencias (Phase 2)
+  getTickets,
+  getTicketById,
+  createTicket,
+  addTicketObservation,
+  updateTicketStatus,
+  deleteTicket,
+  // Phase 3
+  getProductionLines,
+  createProductionLine,
+  updateProductionLine,
+  deleteProductionLine,
+  getSensors,
+  createSensor,
+  updateSensor,
+  registerSensorMaintenance,
+  getActiveTurbidityImpact,
+  evaluateTurbidityImpact,
+  reviewTurbidityImpact,
+  // Phase 5 — Croquis
+  getCroquis,
+  saveCroquis,
+  getPuntosMuestreo,
+  getPuntoMuestreo,
 } from './queries';

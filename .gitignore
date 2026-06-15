@@ -22,3 +22,22 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python/ML
+__pycache__/
+*.py[cod]
+*$py.class
+*.pt
+*.joblib
+*_scaler.json
+*_umbral.json
+DatasetPotable/
+
+# Databases & local data
+*.db
+*.jsonl
+graphify-out/
+
+# Temp files & diffs
+temp_diff.txt
+recovered_diff.css

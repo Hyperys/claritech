@@ -1,46 +1,20 @@
 import React, { useState } from 'react';
-import { runDecisionTree } from '../ai/decisionTree';
-import { runMLP, getArbitroEstado } from '../ai/mlpModel';
+import { getPipelinePrediction } from '../db';
 
 const CONFIANZA_COLOR = { alta: '#10B981', media: '#F59E0B', baja: '#EF4444' };
 const CONFIANZA_LABEL = { alta: 'Alta', media: 'Media', baja: 'Baja' };
 
 const RecommendationCard = ({ title, rec, isSelected, onSelect }) => {
-  const [isHovered, setIsHovered] = useState(false);
-  
   return (
     <div
       onClick={onSelect}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      style={{
-        flex: 1,
-        border: `2px solid ${isSelected ? 'var(--jade-green)' : (isHovered ? '#D1D5DB' : '#E5E7EB')}`,
-        borderRadius: '12px',
-        padding: '16px',
-        background: isSelected ? '#F0FDF4' : '#F9FAFB',
-        cursor: 'pointer',
-        transform: isHovered && !isSelected ? 'translateY(-2px)' : 'translateY(0)',
-        boxShadow: isHovered && !isSelected ? '0 4px 6px -1px rgba(0, 0, 0, 0.1)' : 'none',
-        transition: 'all 0.2s',
-        position: 'relative',
-        minWidth: 0,
-      }}
+      className={`rec-card${isSelected ? ' selected' : ''}`}
     >
-      {isSelected && (
-        <div style={{
-          position: 'absolute', top: '10px', right: '10px',
-          background: 'var(--jade-green)', color: 'white',
-          borderRadius: '50%', width: '20px', height: '20px',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px'
-        }}>✓</div>
-      )}
+      {isSelected && <div className="rec-check">✓</div>}
 
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
-        <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--primary-blue)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-          {title}
-        </span>
+        <span className="rec-card-label">{title}</span>
         {rec?.confianza && (
           <span style={{
             fontSize: '10px', fontWeight: 600,
@@ -52,10 +26,7 @@ const RecommendationCard = ({ title, rec, isSelected, onSelect }) => {
           </span>
         )}
         {rec?.nMuestrasReales !== undefined && (
-          <span style={{
-            fontSize: '10px', fontWeight: 600, color: '#6B7280',
-            background: '#F3F4F6', padding: '2px 6px', borderRadius: '8px', marginLeft: 'auto'
-          }}>
+          <span className="rec-badge-nm">
             {rec.nMuestrasReales} muestras reales
           </span>
         )}
@@ -69,31 +40,31 @@ const RecommendationCard = ({ title, rec, isSelected, onSelect }) => {
         <>
           {/* Coagulante */}
           <div style={{ marginBottom: '10px' }}>
-            <div style={{ fontSize: '10px', color: '#9CA3AF', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Coagulante</div>
-            <div style={{ fontSize: '13px', fontWeight: 600, color: '#111827' }}>
+            <div className="rec-field-label">Coagulante</div>
+            <div className="rec-field-name">
               {rec.coagulanteLabel || rec.coagulante || 'PAC'}
             </div>
-            <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--primary-blue)', lineHeight: 1.2 }}>
-              {rec.dosisCoag} <span style={{ fontSize: '12px', fontWeight: 400, color: '#6B7280' }}>mg/L</span>
+            <div className="rec-field-value">
+              {rec.dosisCoag} <span className="rec-field-unit">mg/L</span>
             </div>
           </div>
 
           {/* Floculante */}
           <div style={{ marginBottom: '12px' }}>
-            <div style={{ fontSize: '10px', color: '#9CA3AF', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Floculante</div>
-            <div style={{ fontSize: '13px', fontWeight: 600, color: '#111827' }}>
+            <div className="rec-field-label">Floculante</div>
+            <div className="rec-field-name">
               {rec.floculanteLabel || rec.floculante || 'PAM'}
             </div>
-            <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--primary-blue)', lineHeight: 1.2 }}>
-              {rec.dosisFloc} <span style={{ fontSize: '12px', fontWeight: 400, color: '#6B7280' }}>ppm</span>
+            <div className="rec-field-value">
+              {rec.dosisFloc} <span className="rec-field-unit">ppm</span>
             </div>
           </div>
 
           {/* Alertas */}
           {(rec.alertaPh || rec.alertaOd) && (
-            <div style={{ borderTop: '1px solid #E5E7EB', paddingTop: '10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              {rec.alertaPh && <div style={{ fontSize: '11px', color: '#B45309', background: '#FEF3C7', padding: '6px 8px', borderRadius: '6px' }}>{rec.alertaPh}</div>}
-              {rec.alertaOd && <div style={{ fontSize: '11px', color: '#991B1B', background: '#FEE2E2', padding: '6px 8px', borderRadius: '6px' }}>{rec.alertaOd}</div>}
+            <div className="rec-alert-divider">
+              {rec.alertaPh && <div className="rec-alert-banner ph">{rec.alertaPh}</div>}
+              {rec.alertaOd && <div className="rec-alert-banner od">{rec.alertaOd}</div>}
             </div>
           )}
         </>
@@ -107,6 +78,8 @@ export const MonitoreoInteligenteView = ({ onAutorizar, onShowOverlay }) => {
   const [data, setData] = useState({ ph: '', temp: '', tds: '', oxi: '' });
   const [treeRec,   setTreeRec]   = useState(null);
   const [mlpRec,    setMlpRec]    = useState(null);
+  const [potabilidad, setPotabilidad] = useState(null);
+  const [anomalia, setAnomalia]       = useState(null);
   const [selected,  setSelected]  = useState(null); // 'tree' | 'mlp'
 
   const canRecommend = data.ph && data.temp && data.tds && data.oxi;
@@ -127,6 +100,8 @@ export const MonitoreoInteligenteView = ({ onAutorizar, onShowOverlay }) => {
       });
       setTreeRec(null);
       setMlpRec(null);
+      setPotabilidad(null);
+      setAnomalia(null);
       setSelected(null);
       setIsFetching(false);
     }, 800);
@@ -136,23 +111,34 @@ export const MonitoreoInteligenteView = ({ onAutorizar, onShowOverlay }) => {
     if (!canRecommend) return;
     setIsFetching(true);
     setSelected(null);
+    setTreeRec(null);
+    setMlpRec(null);
+    setPotabilidad(null);
+    setAnomalia(null);
 
     // Call the beautiful TubeOverlay animation in App.jsx for 3.5 seconds
     if (onShowOverlay) onShowOverlay(3500);
 
     // Delay results slightly longer to let animation play
-    setTimeout(() => {
-      const ph   = parseFloat(data.ph);
-      const temp = parseFloat(data.temp);
-      const tds  = parseFloat(data.tds);
-      const od   = parseFloat(data.oxi);
+    setTimeout(async () => {
+      try {
+        const ph   = parseFloat(data.ph);
+        const temp = parseFloat(data.temp);
+        const tds  = parseFloat(data.tds);
+        const od   = parseFloat(data.oxi);
 
-      const tree = runDecisionTree({ ph, temp, tds, od });
-      const mlp  = runMLP({ ph, temp, tds, od }, { dosisCoag: tree.dosisCoag, dosisFloc: tree.dosisFloc });
+        const resp = await getPipelinePrediction({ ph, temp, tds, od });
 
-      setTreeRec(tree);
-      setMlpRec(mlp);
-      setIsFetching(false);
+        setTreeRec(resp.tree);
+        setMlpRec(resp.mlp);
+        setPotabilidad(resp.potabilidad);
+        setAnomalia(resp.anomalia);
+      } catch (err) {
+        console.error('Error fetching prediction:', err);
+        alert('Error al obtener la recomendación de IA: ' + err.message);
+      } finally {
+        setIsFetching(false);
+      }
     }, 3200);
   };
 
@@ -267,6 +253,71 @@ export const MonitoreoInteligenteView = ({ onAutorizar, onShowOverlay }) => {
           </button>
         )}
       </div>
+
+      {/* ── Card Seguridad y Calidad del Agua (Potabilidad & Anomalías) ── */}
+      {(potabilidad || anomalia) && (
+        <div className="card" style={{ padding: '20px' }}>
+          <h3 style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--primary-blue)', textTransform: 'uppercase', letterSpacing: '0.5px', margin: 0, marginBottom: '16px' }}>
+            Diagnóstico de Seguridad y Potabilidad (Edge AI)
+          </h3>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+            {/* Potabilidad Card */}
+            {potabilidad && (
+              <div className={`potability-card${potabilidad.es_potable ? ' apta' : ' no-apta'}`}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span className="material-symbols-outlined" style={{ color: potabilidad.es_potable ? 'var(--jade-green)' : 'var(--red-alert)' }}>
+                    {potabilidad.es_potable ? 'water_drop' : 'warning'}
+                  </span>
+                  <span className="rec-card-label">Clasificación de Potabilidad</span>
+                </div>
+                <div style={{ fontSize: '20px', fontWeight: 800, color: potabilidad.es_potable ? 'var(--jade-green)' : 'var(--red-alert)' }}>
+                  {potabilidad.es_potable ? 'APTA PARA CONSUMO' : 'NO APTA / TRATAR AGUA'}
+                </div>
+                <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-primary)' }}>
+                  {potabilidad.mensaje_potabilidad}
+                </div>
+                <div className="card-divider">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '4px' }}>
+                    <span>Probabilidad de Potabilidad</span>
+                    <span style={{ fontWeight: 600 }}>{(potabilidad.probabilidad_potable * 100).toFixed(1)}%</span>
+                  </div>
+                  <div className="progress-track">
+                    <div className={`progress-fill${potabilidad.es_potable ? ' apta' : ' no-apta'}`}
+                      style={{ width: `${potabilidad.probabilidad_potable * 100}%` }} />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Anomalias Card */}
+            {anomalia && (
+              <div className={`anomaly-card${anomalia.anomalia_detectada ? ' anomaly' : ' normal'}`}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span className="material-symbols-outlined" style={{ color: anomalia.anomalia_detectada ? 'var(--amber)' : 'var(--jade-green)' }}>
+                    {anomalia.anomalia_detectada ? 'error_outline' : 'check_circle_outline'}
+                  </span>
+                  <span className="rec-card-label">Detección de Anomalías (Autoencoder)</span>
+                </div>
+                <div style={{ fontSize: '20px', fontWeight: 800, color: anomalia.anomalia_detectada ? 'var(--amber)' : 'var(--jade-green)' }}>
+                  {anomalia.anomalia_detectada ? 'LECTURA ANÓMALA' : 'COMPORTAMIENTO NORMAL'}
+                </div>
+                <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-primary)' }}>
+                  {anomalia.mensaje_anomalia}
+                </div>
+                {anomalia.anomalia_detectada && anomalia.variables_sospechosas && anomalia.variables_sospechosas.length > 0 && (
+                  <div className="anomaly-detail">
+                    <strong>Variables sospechosas:</strong> {anomalia.variables_sospechosas.join(', ')}
+                  </div>
+                )}
+                <div className="card-divider" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-secondary)' }}>
+                  <span>Error de Reconstrucción (MSE)</span>
+                  <span style={{ fontWeight: 600 }}>{anomalia.error_reconstruccion?.toFixed(4)} <span style={{ fontWeight: 400, color: 'var(--text-secondary)' }}>/ umbral {anomalia.umbral_anomalia?.toFixed(4)}</span></span>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
     </div>
   );

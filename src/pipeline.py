@@ -38,6 +38,10 @@ from componente_c_autoencoder import (
     DetectorAnomalias,
     ResultadoAnomalia,
 )
+from componente_d_potabilidad import (
+    ClasificadorPotabilidad,
+    ResultadoPotabilidad,
+)
 
 # ---------------------------------------------------------------------------
 # 1. CONSTANTES
@@ -76,6 +80,11 @@ class RespuestaPipeline:
     alerta_od: Optional[str]
     mensaje_anomalia: Optional[str]
 
+    # ── Potabilidad (Componente D) ───────────────────────────────────────
+    es_potable: bool
+    probabilidad_potable: float
+    mensaje_potabilidad: str
+
     # ── Meta ─────────────────────────────────────────────────────────────
     timestamp: str
 
@@ -97,6 +106,7 @@ class RespuestaPipeline:
             lineas.append(f"  {self.alerta_od}")
         if self.mensaje_anomalia:
             lineas.append(f"  {self.mensaje_anomalia}")
+        lineas.append(f"  Potabilidad: {'APTA' if self.es_potable else 'NO APTA'} ({self.probabilidad_potable*100:.2f}%)")
         return "\n".join(lineas)
 
 
@@ -123,18 +133,21 @@ class ClariTechPipeline:
         ruta_modelo_a: str = "claritech_componente_a.joblib",
         ruta_modelo_b: str = "claritech_componente_b.joblib",
         ruta_modelo_c: str = "claritech_componente_c.pt",
+        ruta_modelo_d: str = "claritech_componente_d.joblib",
         log_path: str = LOG_PATH,
         verbose: bool = True,
     ):
         self.ruta_a   = ruta_modelo_a
         self.ruta_b   = ruta_modelo_b
         self.ruta_c   = ruta_modelo_c
+        self.ruta_d   = ruta_modelo_d
         self.log_path = log_path
         self.verbose  = verbose
 
         self.componente_a = AgenteReactivoBaseline()
         self.componente_b = MLPShadowMode()
         self.componente_c = DetectorAnomalias()
+        self.componente_d = ClasificadorPotabilidad(self.ruta_d)
 
     # ------------------------------------------------------------------
     # 3.1  INICIALIZACIÓN
@@ -171,6 +184,10 @@ class ClariTechPipeline:
             self.componente_c.entrenar(verbose=self.verbose)
             self.componente_c.guardar(self.ruta_c)
 
+        # Componente D
+        self._log_sistema("Componente D: inicializando clasificador de potabilidad...")
+        self.componente_d.inicializar()
+
         self._log_sistema("Pipeline listo.")
 
     # ------------------------------------------------------------------
@@ -199,6 +216,12 @@ class ClariTechPipeline:
 
         # ── Componente C: anomalías (independiente, no bloquea) ──────────
         anomalia: ResultadoAnomalia = self.componente_c.evaluar(ph, temp, tds, od)
+
+        # ── Componente D: potabilidad (independiente, con imputación) ────
+        # Pasamos ph y sólidos (tds). El resto serán None y se imputarán.
+        potabilidad: ResultadoPotabilidad = self.componente_d.predecir(
+            ph=ph, solids=tds
+        )
 
         # ── Componente A: árbol de decisión (baseline seguro) ────────────
         rec_a: RecomendacionDosificacion = self.componente_a.recomendar(ph, temp, tds, od)
@@ -232,6 +255,11 @@ class ClariTechPipeline:
             alerta_ph=rec_a.alerta_ph,
             alerta_od=rec_a.alerta_od,
             mensaje_anomalia=anomalia.mensaje,
+            # Potabilidad
+            es_potable=potabilidad.es_potable,
+            probabilidad_potable=potabilidad.probabilidad_potable,
+            mensaje_potabilidad=potabilidad.mensaje,
+            # Meta
             timestamp=datetime.now().isoformat(),
         )
 
