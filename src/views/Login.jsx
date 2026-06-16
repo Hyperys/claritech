@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 
 /* ── Water droplet SVG animation ── */
@@ -24,6 +24,7 @@ const DropletBg = () => (
   </svg>
 );
 
+// eslint-disable-next-line no-unused-vars
 const ROLE_LABELS = {
   operativo: 'Operativo',
   administrativo: 'Administrativo',
@@ -31,6 +32,7 @@ const ROLE_LABELS = {
   superusuario: 'Superusuario Claritech',
 };
 
+// eslint-disable-next-line no-unused-vars
 const ROLE_COLORS = {
   operativo: '#1B6CA8',
   administrativo: '#0E9F6E',
@@ -77,7 +79,7 @@ export function LoginView() {
 
   return (
     <div style={{
-      minHeight: '100vh', background: '#F8FAFC',
+      minHeight: '100vh', background: 'var(--bg-body)',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       fontFamily: "'Inter', sans-serif", position: 'relative', overflow: 'hidden'
     }}>
@@ -102,18 +104,18 @@ export function LoginView() {
         }
         .login-input:focus {
           outline: none;
-          border-color: #1B6CA8 !important;
-          box-shadow: 0 0 0 3px rgba(27, 108, 168, 0.15);
+          border-color: var(--primary-blue) !important;
+          box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
         }
-        .login-input:hover { border-color: #93C5FD; }
+        .login-input:hover { border-color: var(--water-blue-light); }
         .login-btn:disabled { opacity: 0.7; cursor: not-allowed; }
         .login-btn:not(:disabled):hover {
-          background: linear-gradient(135deg, #1558a0, #0d4f8c) !important;
+          filter: brightness(1.1);
           transform: translateY(-1px);
-          box-shadow: 0 8px 20px rgba(27, 108, 168, 0.4);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
         }
         .login-btn:not(:disabled):active { transform: translateY(0); }
-        .eye-btn:hover { color: #1B6CA8 !important; }
+        .eye-btn:hover { color: var(--primary-blue) !important; }
       `}</style>
 
       {/* Background blobs */}
@@ -130,12 +132,11 @@ export function LoginView() {
       {/* Login Card */}
       <div style={{
         width: '100%', maxWidth: 420,
-        background: '#FFFFFF',
+        background: 'var(--bg-surface)',
         borderRadius: 20,
-        boxShadow: '0 20px 60px rgba(0,0,0,0.10), 0 4px 16px rgba(27,108,168,0.08)',
+        boxShadow: 'var(--shadow-elevated)',
         padding: '44px 40px 40px',
-        animation: 'fadeIn 0.5s ease',
-        transform: shake ? undefined : 'translateX(0)',
+        animation: shake ? undefined : 'fadeIn',
         animationName: shake ? 'shake' : 'fadeIn',
         animationDuration: shake ? '0.6s' : '0.5s',
         position: 'relative',
@@ -157,10 +158,10 @@ export function LoginView() {
                 fill="rgba(255,255,255,0.3)" />
             </svg>
           </div>
-          <h1 style={{ fontSize: 26, fontWeight: 800, color: '#0F172A', margin: 0, letterSpacing: '-0.5px' }}>
-            <span style={{ color: '#1B6CA8' }}>O</span>rion
+          <h1 style={{ fontSize: 26, fontWeight: 800, color: 'var(--text-primary)', margin: 0, letterSpacing: '-0.5px' }}>
+            <span style={{ color: 'var(--primary-blue)' }}>O</span>rion
           </h1>
-          <p style={{ fontSize: 13, color: '#64748B', margin: '4px 0 0', letterSpacing: '0.2px' }}>
+          <p style={{ fontSize: 13, color: 'var(--text-secondary)', margin: '4px 0 0', letterSpacing: '0.2px' }}>
             Sistema de Monitoreo y Potabilización
           </p>
         </div>
@@ -169,13 +170,13 @@ export function LoginView() {
         <form onSubmit={handleSubmit}>
           {/* Username */}
           <div style={{ marginBottom: 16 }}>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#374151', marginBottom: 6 }}>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6 }}>
               Usuario
             </label>
             <div style={{ position: 'relative' }}>
               <span style={{
                 position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)',
-                fontSize: 18, color: '#9CA3AF', fontFamily: 'Material Symbols Outlined'
+                fontSize: 18, color: 'var(--text-secondary)', fontFamily: 'Material Symbols Outlined'
               }}>person</span>
               <input
                 ref={usernameRef}
@@ -189,8 +190,8 @@ export function LoginView() {
                 style={{
                   width: '100%', boxSizing: 'border-box',
                   padding: '12px 14px 12px 40px',
-                  border: '1.5px solid #E5E7EB', borderRadius: 10,
-                  fontSize: 15, color: '#111827', background: '#FAFAFA',
+                  border: '1.5px solid var(--border-default)', borderRadius: 10,
+                  fontSize: 15, color: 'var(--text-primary)', background: 'var(--bg-input)',
                   transition: 'all 0.2s', fontFamily: 'inherit',
                 }}
               />
@@ -199,13 +200,13 @@ export function LoginView() {
 
           {/* Password */}
           <div style={{ marginBottom: 24 }}>
-            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#374151', marginBottom: 6 }}>
+            <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6 }}>
               Contraseña
             </label>
             <div style={{ position: 'relative' }}>
               <span style={{
                 position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)',
-                fontSize: 18, color: '#9CA3AF', fontFamily: 'Material Symbols Outlined'
+                fontSize: 18, color: 'var(--text-secondary)', fontFamily: 'Material Symbols Outlined'
               }}>lock</span>
               <input
                 id="login-password"
@@ -218,8 +219,8 @@ export function LoginView() {
                 style={{
                   width: '100%', boxSizing: 'border-box',
                   padding: '12px 40px 12px 40px',
-                  border: '1.5px solid #E5E7EB', borderRadius: 10,
-                  fontSize: 15, color: '#111827', background: '#FAFAFA',
+                  border: '1.5px solid var(--border-default)', borderRadius: 10,
+                  fontSize: 15, color: 'var(--text-primary)', background: 'var(--bg-input)',
                   transition: 'all 0.2s', fontFamily: 'inherit',
                 }}
               />
@@ -230,7 +231,7 @@ export function LoginView() {
                 style={{
                   position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)',
                   background: 'none', border: 'none', cursor: 'pointer',
-                  fontSize: 18, color: '#9CA3AF', padding: 0,
+                  fontSize: 18, color: 'var(--text-secondary)', padding: 0,
                   fontFamily: 'Material Symbols Outlined', transition: 'color 0.2s',
                 }}
               >{showPass ? 'visibility_off' : 'visibility'}</button>
@@ -257,8 +258,8 @@ export function LoginView() {
             className="login-btn"
             style={{
               width: '100%', padding: '13px 0',
-              background: 'linear-gradient(135deg, #1B6CA8, #1558a0)',
-              color: '#FFFFFF', border: 'none', borderRadius: 10,
+              background: 'var(--btn-primary-bg)',
+              color: 'var(--btn-primary-text)', border: 'none', borderRadius: 10,
               fontSize: 15, fontWeight: 700, cursor: 'pointer',
               letterSpacing: '0.3px', transition: 'all 0.2s',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
@@ -276,10 +277,10 @@ export function LoginView() {
         <div style={{ marginTop: 28, textAlign: 'center' }}>
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
-            background: '#F1F5F9', borderRadius: 20, padding: '6px 14px',
+            background: 'var(--bg-muted)', borderRadius: 20, padding: '6px 14px',
           }}>
           </div>
-          <p style={{ fontSize: 11, color: '#9CA3AF', marginTop: 10 }}>
+          <p style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 10 }}>
             Zona Sur de Tamaulipas · ORION
           </p>
         </div>

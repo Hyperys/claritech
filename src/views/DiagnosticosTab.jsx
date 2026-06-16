@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { getStats } from '../db';
 
 export const DiagnosticosTab = () => {

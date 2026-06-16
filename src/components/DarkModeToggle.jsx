@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 const STORAGE_KEY = 'claritech-dark-mode';
 
@@ -7,8 +7,9 @@ function getInitialState() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved !== null) return saved === 'true';
+  // eslint-disable-next-line no-empty
   } catch {}
-  return false;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
 export const DarkModeToggle = ({ compact }) => {
@@ -16,6 +17,7 @@ export const DarkModeToggle = ({ compact }) => {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
+    // eslint-disable-next-line no-empty
     try { localStorage.setItem(STORAGE_KEY, String(dark)); } catch {}
   }, [dark]);
 

@@ -1,11 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { getSensors, getProductionLines, createSensor, registerSensorMaintenance } from '../db';
 
 const inputStyle = {
-  width: '100%', padding: '10px 12px', border: '1.5px solid #E5E7EB',
+  width: '100%', padding: '10px 12px', border: '1.5px solid var(--border-default)',
   borderRadius: 8, fontSize: 13, fontFamily: 'inherit', boxSizing: 'border-box',
-  background: '#fff', color: '#0F172A',
+  background: 'var(--bg-surface)', color: 'var(--text-primary)',
 };
 
 const stateColor = {
@@ -48,6 +48,7 @@ export function MantenimientoSensoresView() {
     }
   };
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { load(); }, []);
 
   const summary = useMemo(() => ({
@@ -66,13 +67,13 @@ export function MantenimientoSensoresView() {
     <div style={{ padding: 24, maxWidth: 1180, margin: '0 auto', fontFamily: "'Inter', sans-serif" }}>
       {toast && <div style={{ position: 'fixed', top: 24, right: 24, zIndex: 9999, background: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', borderRadius: 10, padding: '10px 14px', fontSize: 13, fontWeight: 700 }}>{toast}</div>}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, marginBottom: 22 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, marginBottom: 22 }}>
         <div>
-          <h1 style={{ fontSize: 22, margin: 0, color: '#0F172A' }}>Mantenimiento de Sensores</h1>
+          <h1 style={{ fontSize: 22, margin: 0, color: 'var(--text-primary)' }}>Mantenimiento de Sensores</h1>
           <p style={{ fontSize: 13, color: '#64748B', margin: '4px 0 0' }}>Vida util, revisiones manuales y semaforo por punto de muestreo</p>
         </div>
         {isSuper && (
-          <button className="btn-primary" style={{ width: 'auto', padding: '10px 16px' }} onClick={() => setModal({ type: 'sensor' })}>
+          <button className="btn-primary" style={{ width: 'auto', height: '38px', padding: '0 16px' }} onClick={() => setModal({ type: 'sensor' })}>
             <span className="material-symbols-outlined" style={{ fontSize: 18, verticalAlign: 'middle', marginRight: 6 }}>add_circle</span>
             Nuevo Sensor
           </button>
@@ -88,27 +89,27 @@ export function MantenimientoSensoresView() {
         ].map(([label, value, icon, color]) => (
           <div key={label} className="card" style={{ padding: 16, display: 'flex', alignItems: 'center', gap: 12 }}>
             <span className="material-symbols-outlined" style={{ color, fontSize: 28 }}>{icon}</span>
-            <div><div style={{ fontSize: 24, fontWeight: 800, color: '#0F172A' }}>{value}</div><div style={{ fontSize: 11, color: '#64748B', textTransform: 'uppercase', fontWeight: 700 }}>{label}</div></div>
+            <div><div style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-primary)' }}>{value}</div><div style={{ fontSize: 11, color: '#64748B', textTransform: 'uppercase', fontWeight: 700 }}>{label}</div></div>
           </div>
         ))}
       </div>
 
       <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr 0.8fr 0.8fr 1fr 110px', gap: 12, padding: '12px 18px', background: '#F8FAFC', borderBottom: '1px solid #E5E7EB', fontSize: 11, fontWeight: 800, color: '#64748B', textTransform: 'uppercase' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr 0.8fr 0.8fr 1fr 110px', gap: 12, padding: '12px 18px', background: 'var(--bg-muted)', borderBottom: '1px solid var(--border-default)', fontSize: 11, fontWeight: 800, color: 'var(--text-secondary)', textTransform: 'uppercase' }}>
           <span>Sensor</span><span>Punto</span><span>Linea</span><span>Vida</span><span>Sin revision</span><span>Estado</span><span>Accion</span>
         </div>
         {loading ? (
           <div style={{ padding: 34, textAlign: 'center', color: '#64748B' }}>Cargando sensores...</div>
         ) : sensors.map(sensor => (
-          <div key={sensor.id} style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr 0.8fr 0.8fr 1fr 110px', gap: 12, padding: '14px 18px', alignItems: 'center', borderBottom: '1px solid #F1F5F9', fontSize: 13 }}>
-            <div><strong style={{ color: '#0F172A' }}>{sensor.sensor_id}</strong><div style={{ color: '#64748B', fontSize: 12 }}>{sensor.sensor_type}</div></div>
-            <span style={{ color: '#334155' }}>{sensor.sampling_point}</span>
+          <div key={sensor.id} style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr 0.8fr 0.8fr 1fr 110px', gap: 12, padding: '14px 18px', alignItems: 'center', borderBottom: '1px solid var(--border-default)', fontSize: 13 }}>
+            <div><strong style={{ color: 'var(--text-primary)' }}>{sensor.sensor_id}</strong><div style={{ color: '#64748B', fontSize: 12 }}>{sensor.sensor_type}</div></div>
+            <span style={{ color: 'var(--text-primary)' }}>{sensor.sampling_point}</span>
             <span style={{ color: '#64748B' }}>{sensor.production_line_name || 'Sin linea'}</span>
             <span style={{ color: sensor.life_consumed_percent > 90 ? '#DC2626' : '#334155', fontWeight: 700 }}>{sensor.life_consumed_percent}%</span>
-            <span style={{ color: '#334155' }}>{sensor.days_without_review} dias</span>
+            <span style={{ color: 'var(--text-primary)' }}>{sensor.days_without_review} dias</span>
             <Badge sensor={sensor} />
             {isSuper ? (
-              <button title="Registrar mantenimiento" onClick={() => setModal({ type: 'maintenance', sensor })} style={{ border: '1px solid #BFDBFE', background: '#EFF6FF', color: '#1D4ED8', borderRadius: 8, padding: 7, cursor: 'pointer', fontFamily: 'Material Symbols Outlined' }}>build</button>
+              <button title="Registrar mantenimiento" onClick={() => setModal({ type: 'maintenance', sensor })} style={{ border: '1px solid var(--border-default)', background: 'var(--water-blue)', color: 'var(--primary-blue)', borderRadius: 8, padding: 7, cursor: 'pointer', fontFamily: 'Material Symbols Outlined' }}>build</button>
             ) : <span style={{ color: '#94A3B8' }}>Solo lectura</span>}
           </div>
         ))}
@@ -149,9 +150,9 @@ function Field({ label, children }) {
 }
 
 function Actions({ onClose, label }) {
-  return <div style={{ display: 'flex', gap: 10, marginTop: 14 }}><button type="button" onClick={onClose} style={{ flex: 1, padding: 11, borderRadius: 8, border: '1.5px solid #E5E7EB', background: '#fff' }}>Cancelar</button><button className="btn-primary" style={{ flex: 2 }} type="submit">{label}</button></div>;
+  return <div style={{ display: 'flex', gap: 10, marginTop: 14 }}><button type="button" onClick={onClose} style={{ flex: 1, padding: 11, borderRadius: 8, border: '1.5px solid var(--border-default)', background: 'var(--bg-surface)', color: 'var(--text-primary)', fontWeight: 700 }}>Cancelar</button><button className="btn-primary" style={{ flex: 2 }} type="submit">{label}</button></div>;
 }
 
 function Modal({ title, children, onClose }) {
-  return <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9000 }}><div onClick={e => e.stopPropagation()} style={{ background: '#fff', borderRadius: 14, padding: 24, width: 'min(480px, calc(100vw - 32px))', boxShadow: '0 24px 64px rgba(0,0,0,0.18)' }}><div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 18 }}><h3 style={{ margin: 0, fontSize: 17, color: '#0F172A' }}>{title}</h3><button onClick={onClose} style={{ border: 0, background: 'transparent', fontFamily: 'Material Symbols Outlined', fontSize: 22, cursor: 'pointer' }}>close</button></div>{children}</div></div>;
+  return <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9000 }}><div onClick={e => e.stopPropagation()} style={{ background: 'var(--bg-surface)', borderRadius: 14, padding: 24, width: 'min(480px, calc(100vw - 32px))', boxShadow: '0 24px 64px rgba(0,0,0,0.18)' }}><div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 18 }}><h3 style={{ margin: 0, fontSize: 17, color: 'var(--text-primary)' }}>{title}</h3><button onClick={onClose} style={{ border: 0, background: 'transparent', fontFamily: 'Material Symbols Outlined', fontSize: 22, cursor: 'pointer' }}>close</button></div>{children}</div></div>;
 }

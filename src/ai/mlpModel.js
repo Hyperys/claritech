@@ -48,6 +48,7 @@ const SCALER = (() => {
   const X = TRAINING_DATA_MLP.map(r => r.slice(0, 4));
   const n = X.length;
   const means = [0, 1, 2, 3].map(i => X.reduce((s, r) => s + r[i], 0) / n);
+  // eslint-disable-next-line no-unused-vars
   const stds  = [0, 1, 2, 3].map((i, _) => {
     const variance = X.reduce((s, r) => s + Math.pow(r[i] - means[i], 2), 0) / n;
     return Math.sqrt(variance) || 1;

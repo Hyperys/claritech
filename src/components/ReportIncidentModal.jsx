@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { createTicket } from '../db';
 
 export const ReportIncidentModal = ({ active, onClose, onCreated }) => {
@@ -38,24 +38,24 @@ export const ReportIncidentModal = ({ active, onClose, onCreated }) => {
     zIndex: 10000, fontFamily: "'Inter', sans-serif",
   };
   const cardStyle = {
-    background: '#fff', borderRadius: 16, padding: '32px 28px 28px',
+    background: 'var(--bg-surface)', borderRadius: 16, padding: '32px 28px 28px',
     width: '100%', maxWidth: 480, margin: '0 16px',
     boxShadow: '0 20px 60px rgba(0,0,0,0.15)',
   };
   const inputStyle = {
     width: '100%', boxSizing: 'border-box', padding: '10px 12px',
-    border: '1.5px solid #E5E7EB', borderRadius: 8, fontSize: 14,
-    color: '#111827', background: '#FAFAFA', fontFamily: 'inherit',
+    border: '1.5px solid var(--border-default)', borderRadius: 8, fontSize: 14,
+    color: 'var(--text-primary)', background: 'var(--bg-input)', fontFamily: 'inherit',
     outline: 'none', transition: 'border-color 0.2s',
   };
 
   return (
     <div style={overlayStyle} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div style={cardStyle} onClick={e => e.stopPropagation()}>
-        <h3 style={{ fontSize: 18, fontWeight: 700, color: '#164059', margin: '0 0 6px' }}>
+        <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--carbon-dark)', margin: '0 0 6px' }}>
           Reportar Incidencia
         </h3>
-        <p style={{ fontSize: 13, color: '#6B7280', margin: '0 0 20px' }}>
+        <p style={{ fontSize: 13, color: 'var(--text-secondary)', margin: '0 0 20px' }}>
           Describe el problema detectado para generar un ticket de seguimiento.
         </p>
 
@@ -99,13 +99,13 @@ export const ReportIncidentModal = ({ active, onClose, onCreated }) => {
 
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
             <button type="button" style={{
-              padding: '10px 20px', background: '#fff', color: '#164059',
-              border: '1.5px solid #164059', borderRadius: 8, fontSize: 14,
-              fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
+              padding: '10px 20px', background: 'var(--bg-surface)', color: 'var(--carbon-dark)',
+              border: '1.5px solid var(--carbon-dark)', borderRadius: 8, fontSize: 14,
+              fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
             }} onClick={onClose}>Cancelar</button>
             <button type="submit" disabled={saving || !descripcion.trim()} style={{
-              padding: '10px 24px', background: '#DC2626', color: '#fff',
-              border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 600,
+              padding: '10px 24px', background: 'var(--red-alert)', color: 'var(--text-on-primary)',
+              border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 700,
               cursor: 'pointer', fontFamily: 'inherit',
               opacity: saving || !descripcion.trim() ? 0.7 : 1,
             }}>
