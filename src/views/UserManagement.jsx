@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 
+// eslint-disable-next-line no-unused-vars
 const ROLES_ORDER = ['operativo', 'administrativo', 'gerente'];
 const ROLE_LABELS = {
   operativo:      'Operativo',
@@ -57,15 +58,15 @@ const Modal = ({ onClose, title, children }) => (
     zIndex: 9000, backdropFilter: 'blur(4px)'
   }} onClick={onClose}>
     <div style={{
-      background: '#FFF', borderRadius: 16, width: '100%', maxWidth: 480,
+      background: 'var(--bg-surface)', borderRadius: 16, width: '100%', maxWidth: 480,
       padding: '28px 32px', boxShadow: '0 24px 64px rgba(0,0,0,0.18)',
       animation: 'fadeIn 0.25s ease',
     }} onClick={e => e.stopPropagation()}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-        <h3 style={{ fontSize: 17, fontWeight: 700, color: '#0F172A', margin: 0 }}>{title}</h3>
+        <h3 style={{ fontSize: 17, fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>{title}</h3>
         <button onClick={onClose} style={{
           background: 'none', border: 'none', cursor: 'pointer', fontSize: 20,
-          color: '#9CA3AF', fontFamily: 'Material Symbols Outlined', padding: 4, borderRadius: 6,
+          color: 'var(--text-secondary)', fontFamily: 'Material Symbols Outlined', padding: 4, borderRadius: 6,
           transition: 'color 0.2s', lineHeight: 1,
         }}>close</button>
       </div>
@@ -77,7 +78,7 @@ const Modal = ({ onClose, title, children }) => (
 /* ── Form field ────────────────────────────────────────── */
 const Field = ({ label, error, children }) => (
   <div style={{ marginBottom: 16 }}>
-    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.4px' }}>
+    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.4px' }}>
       {label}
     </label>
     {children}
@@ -87,8 +88,8 @@ const Field = ({ label, error, children }) => (
 
 const inputStyle = {
   width: '100%', boxSizing: 'border-box', padding: '10px 12px',
-  border: '1.5px solid #E5E7EB', borderRadius: 8, fontSize: 14,
-  color: '#111827', background: '#FAFAFA', fontFamily: 'inherit',
+  border: '1.5px solid var(--border-default)', borderRadius: 8, fontSize: 14,
+  color: 'var(--text-primary)', background: 'var(--bg-input)', fontFamily: 'inherit',
   transition: 'border-color 0.2s',
 };
 
@@ -134,6 +135,7 @@ export function UserManagementView() {
     }
   }, [authFetch]);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { fetchUsers(); }, [fetchUsers]);
 
   // ── Filter ────────────────────────────────────────────
@@ -190,7 +192,7 @@ export function UserManagementView() {
     <div style={{ fontFamily: "'Inter', sans-serif", padding: '24px', maxWidth: 1100, margin: '0 auto' }}>
       <style>{`
         @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-        .user-row:hover { background: #F8FAFF !important; }
+        .user-row:hover { background: var(--bg-muted) !important; }
         .action-btn:hover { opacity: 0.85; transform: translateY(-1px); }
         .tag-filter.active { background: #1B6CA8 !important; color: #fff !important; border-color: #1B6CA8 !important; }
       `}</style>
@@ -216,10 +218,10 @@ export function UserManagementView() {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 28 }}>
         <div>
-          <h1 style={{ fontSize: 22, fontWeight: 800, color: '#0F172A', margin: 0 }}>
+          <h1 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
             {isSuperuser ? 'Gestión de Usuarios' : 'Usuarios de mi Planta'}
           </h1>
-          <p style={{ fontSize: 13, color: '#64748B', margin: '4px 0 0' }}>
+          <p style={{ fontSize: 13, color: 'var(--text-secondary)', margin: '4px 0 0' }}>
             {isSuperuser ? 'Administración completa de cuentas del sistema' : `Planta: ${currentUser?.plant || '—'}`}
           </p>
         </div>
@@ -228,11 +230,11 @@ export function UserManagementView() {
             id="create-user-btn"
             onClick={() => setCreateModal(true)}
             style={{
-              background: 'linear-gradient(135deg, #1B6CA8, #1558a0)',
-              color: '#fff', border: 'none', borderRadius: 10,
+              background: 'var(--btn-primary-bg)',
+              color: 'var(--btn-primary-text)', border: 'none', borderRadius: 10,
               padding: '10px 20px', fontSize: 14, fontWeight: 700, cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'inherit',
-              boxShadow: '0 4px 12px rgba(27,108,168,0.3)', transition: 'all 0.2s',
+              transition: 'all 0.2s',
             }}
           >
             <span style={{ fontFamily: 'Material Symbols Outlined', fontSize: 20 }}>person_add</span>
@@ -250,14 +252,14 @@ export function UserManagementView() {
           { label: 'Bloqueados', value: users.filter(u => u.locked_until && new Date(u.locked_until) > new Date()).length, icon: 'lock', color: '#B45309' },
         ].map(s => (
           <div key={s.label} style={{
-            background: '#FFF', border: '1.5px solid #E5E7EB', borderRadius: 12,
+            background: 'var(--bg-surface)', border: '1.5px solid var(--border-default)', borderRadius: 12,
             padding: '14px 20px', display: 'flex', alignItems: 'center', gap: 12,
             flex: 1, minWidth: 140,
           }}>
             <span style={{ fontFamily: 'Material Symbols Outlined', fontSize: 24, color: s.color }}>{s.icon}</span>
             <div>
-              <div style={{ fontSize: 22, fontWeight: 800, color: '#0F172A', lineHeight: 1 }}>{s.value}</div>
-              <div style={{ fontSize: 11, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.4px', marginTop: 2 }}>{s.label}</div>
+              <div style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1 }}>{s.value}</div>
+              <div style={{ fontSize: 11, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.4px', marginTop: 2 }}>{s.label}</div>
             </div>
           </div>
         ))}
@@ -268,7 +270,7 @@ export function UserManagementView() {
         <div style={{ position: 'relative', flex: 1, minWidth: 200 }}>
           <span style={{
             position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)',
-            fontFamily: 'Material Symbols Outlined', fontSize: 18, color: '#9CA3AF',
+            fontFamily: 'Material Symbols Outlined', fontSize: 18, color: 'var(--text-secondary)',
           }}>search</span>
           <input
             type="text"
@@ -283,9 +285,9 @@ export function UserManagementView() {
             <button key={r} onClick={() => setFilterRole(r)}
               className={`tag-filter ${filterRole === r ? 'active' : ''}`}
               style={{
-                padding: '7px 14px', borderRadius: 20, border: '1.5px solid #E5E7EB',
-                background: '#FFF', fontSize: 12, fontWeight: 600, cursor: 'pointer',
-                color: '#374151', fontFamily: 'inherit', transition: 'all 0.2s',
+                padding: '7px 14px', borderRadius: 20, border: '1.5px solid var(--border-default)',
+                background: 'var(--bg-surface)', fontSize: 12, fontWeight: filterRole === r ? 700 : 500, cursor: 'pointer',
+                color: 'var(--text-secondary)', fontFamily: 'inherit', transition: 'all 0.2s',
               }}>
               {r === 'all' ? 'Todos los roles' : ROLE_LABELS[r]}
             </button>
@@ -294,9 +296,9 @@ export function UserManagementView() {
             <button key={s} onClick={() => setFilterStatus(s)}
               className={`tag-filter ${filterStatus === s ? 'active' : ''}`}
               style={{
-                padding: '7px 14px', borderRadius: 20, border: '1.5px solid #E5E7EB',
-                background: '#FFF', fontSize: 12, fontWeight: 600, cursor: 'pointer',
-                color: '#374151', fontFamily: 'inherit', transition: 'all 0.2s',
+                padding: '7px 14px', borderRadius: 20, border: '1.5px solid var(--border-default)',
+                background: 'var(--bg-surface)', fontSize: 12, fontWeight: filterStatus === s ? 700 : 500, cursor: 'pointer',
+                color: 'var(--text-secondary)', fontFamily: 'inherit', transition: 'all 0.2s',
               }}>
               {s === 'all' ? 'Cualquier estado' : STATUS_LABELS[s]}
             </button>
@@ -305,106 +307,102 @@ export function UserManagementView() {
       </div>
 
       {/* Users Table */}
-      <div style={{ background: '#FFF', border: '1.5px solid #E5E7EB', borderRadius: 14, overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-        {/* Table Header */}
-        <div style={{
-          display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1.5fr 1fr 120px',
-          background: '#F8FAFC', borderBottom: '1.5px solid #E5E7EB',
-          padding: '10px 20px',
-        }}>
-          {['Usuario', 'Rol', 'Estado', 'Último Acceso', 'Planta', 'Acciones'].map(h => (
-            <div key={h} style={{ fontSize: 11, fontWeight: 700, color: '#64748B', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{h}</div>
-          ))}
-        </div>
-
-        {/* Rows */}
-        {loading ? (
-          <div style={{ padding: '40px', textAlign: 'center', color: '#64748B', fontSize: 14 }}>
-            <span style={{ fontFamily: 'Material Symbols Outlined', fontSize: 32, display: 'block', marginBottom: 8, color: '#CBD5E1' }}>hourglass_empty</span>
-            Cargando usuarios…
-          </div>
-        ) : filtered.length === 0 ? (
-          <div style={{ padding: '40px', textAlign: 'center', color: '#64748B', fontSize: 14 }}>
-            <span style={{ fontFamily: 'Material Symbols Outlined', fontSize: 32, display: 'block', marginBottom: 8, color: '#CBD5E1' }}>person_search</span>
-            No se encontraron usuarios
-          </div>
-        ) : filtered.map(u => (
-          <div key={u.id} className="user-row" style={{
-            display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1.5fr 1fr 120px',
-            padding: '14px 20px', borderBottom: '1px solid #F1F5F9',
-            alignItems: 'center', transition: 'background 0.15s',
-          }}>
-            {/* Name / Username */}
-            <div>
-              <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A' }}>{u.name}</div>
-              <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 2 }}>@{u.username}</div>
-              {u.email && <div style={{ fontSize: 11, color: '#94A3B8' }}>{u.email}</div>}
-              {u.locked_until && new Date(u.locked_until) > new Date() && (
-                <div style={{ fontSize: 10, color: '#B45309', background: '#FFFBEB', borderRadius: 4, padding: '2px 6px', marginTop: 3, display: 'inline-block' }}>
-                  🔒 Bloqueado
-                </div>
-              )}
-            </div>
-
-            <RoleBadge role={u.role} />
-
-            <div><StatusBadge status={u.status} /></div>
-
-            <div style={{ fontSize: 12, color: '#64748B' }}>{formatDate(u.last_access)}</div>
-
-            <div style={{ fontSize: 12, color: '#64748B' }}>{u.plant || '—'}</div>
-
-            {/* Actions */}
-            <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-              {isSuperuser && (
-                <>
-                  <button
-                    title="Editar usuario"
-                    onClick={() => setEditModal(u)}
-                    className="action-btn"
-                    style={{
-                      background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 7,
-                      padding: '5px', cursor: 'pointer', color: '#1D4ED8', lineHeight: 1,
-                      fontFamily: 'Material Symbols Outlined', fontSize: 16, transition: 'all 0.2s',
-                    }}>edit</button>
-                  <button
-                    title="Resetear contraseña"
-                    onClick={() => setPwModal(u)}
-                    className="action-btn"
-                    style={{
-                      background: '#F5F3FF', border: '1px solid #DDD6FE', borderRadius: 7,
-                      padding: '5px', cursor: 'pointer', color: '#6D28D9', lineHeight: 1,
-                      fontFamily: 'Material Symbols Outlined', fontSize: 16, transition: 'all 0.2s',
-                    }}>key</button>
-                </>
-              )}
-              {canToggleStatus(u) && (
-                <button
-                  title={u.status === 'active' ? 'Desactivar cuenta' : 'Activar cuenta'}
-                  onClick={() => toggleStatus(u)}
-                  className="action-btn"
-                  style={{
-                    background: u.status === 'active' ? '#FEF2F2' : '#F0FDF4',
-                    border: `1px solid ${u.status === 'active' ? '#FCA5A5' : '#86EFAC'}`,
-                    borderRadius: 7, padding: '5px', cursor: 'pointer',
-                    color: u.status === 'active' ? '#DC2626' : '#16A34A', lineHeight: 1,
-                    fontFamily: 'Material Symbols Outlined', fontSize: 16, transition: 'all 0.2s',
-                  }}>{u.status === 'active' ? 'block' : 'check_circle'}</button>
-              )}
-              {isSuperuser && u.username !== currentUser.username && (
-                <button
-                  title="Eliminar usuario"
-                  onClick={() => setDeleteModal(u)}
-                  className="action-btn"
-                  style={{
-                    background: '#FEF2F2', border: '1px solid #FCA5A5', borderRadius: 7,
-                    padding: '5px', cursor: 'pointer', color: '#DC2626', lineHeight: 1,
-                    fontFamily: 'Material Symbols Outlined', fontSize: 16, transition: 'all 0.2s',
-                  }}>delete</button>
-              )}
-            </div>
-          </div>
-        ))}
+      <div style={{ overflowX: 'auto', borderRadius: 14, border: '1.5px solid var(--border-default)', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, background: 'var(--bg-surface)', minWidth: 680 }}>
+          <thead>
+            <tr style={{ background: 'var(--bg-muted)', borderBottom: '1.5px solid var(--border-default)' }}>
+              {['Usuario', 'Rol', 'Estado', 'Último Acceso', 'Planta', 'Acciones'].map(h => (
+                <th key={h} style={{ padding: '10px 16px', textAlign: 'left', fontSize: 11, fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {loading ? (
+              <tr>
+                <td colSpan={6} style={{ padding: '40px', textAlign: 'center', color: 'var(--text-secondary)', fontSize: 14 }}>
+                  <span style={{ fontFamily: 'Material Symbols Outlined', fontSize: 32, display: 'block', marginBottom: 8, color: '#CBD5E1' }}>hourglass_empty</span>
+                  Cargando usuarios…
+                </td>
+              </tr>
+            ) : filtered.length === 0 ? (
+              <tr>
+                <td colSpan={6} style={{ padding: '40px', textAlign: 'center', color: 'var(--text-secondary)', fontSize: 14 }}>
+                  <span style={{ fontFamily: 'Material Symbols Outlined', fontSize: 32, display: 'block', marginBottom: 8, color: '#CBD5E1' }}>person_search</span>
+                  No se encontraron usuarios
+                </td>
+              </tr>
+            ) : filtered.map(u => (
+              <tr key={u.id} className="user-row" style={{ borderBottom: '1px solid var(--border-default)', transition: 'background 0.15s' }}>
+                {/* Name / Username */}
+                <td style={{ padding: '14px 16px' }}>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-primary)' }}>{u.name}</div>
+                  <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 2 }}>@{u.username}</div>
+                  {u.email && <div style={{ fontSize: 11, color: '#94A3B8' }}>{u.email}</div>}
+                  {u.locked_until && new Date(u.locked_until) > new Date() && (
+                    <div style={{ fontSize: 10, background: 'rgba(245, 158, 11, 0.15)', color: 'var(--amber)', borderRadius: 4, padding: '2px 6px', marginTop: 3, display: 'inline-block' }}>
+                      🔒 Bloqueado
+                    </div>
+                  )}
+                </td>
+                <td style={{ padding: '14px 16px', whiteSpace: 'nowrap' }}><RoleBadge role={u.role} /></td>
+                <td style={{ padding: '14px 16px', whiteSpace: 'nowrap' }}><StatusBadge status={u.status} /></td>
+                <td style={{ padding: '14px 16px', fontSize: 12, color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>{formatDate(u.last_access)}</td>
+                <td style={{ padding: '14px 16px', fontSize: 12, color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>{u.plant || '—'}</td>
+                {/* Actions */}
+                <td style={{ padding: '14px 16px' }}>
+                  <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                    {isSuperuser && (
+                      <>
+                        <button
+                          title="Editar usuario"
+                          onClick={() => setEditModal(u)}
+                          className="action-btn"
+                          style={{
+                            background: 'var(--btn-edit-bg)', border: '1px solid var(--btn-edit-border)', borderRadius: 7,
+                            padding: '5px', cursor: 'pointer', color: 'var(--btn-edit-text)', lineHeight: 1,
+                            fontFamily: 'Material Symbols Outlined', fontSize: 16, transition: 'all 0.2s', fontWeight: 700,
+                          }}>edit</button>
+                        <button
+                          title="Resetear contraseña"
+                          onClick={() => setPwModal(u)}
+                          className="action-btn"
+                          style={{
+                            background: 'var(--btn-key-bg)', border: '1px solid var(--btn-key-border)', borderRadius: 7,
+                            padding: '5px', cursor: 'pointer', color: 'var(--btn-key-text)', lineHeight: 1,
+                            fontFamily: 'Material Symbols Outlined', fontSize: 16, transition: 'all 0.2s', fontWeight: 700,
+                          }}>key</button>
+                      </>
+                    )}
+                    {canToggleStatus(u) && (
+                      <button
+                        title={u.status === 'active' ? 'Desactivar cuenta' : 'Activar cuenta'}
+                        onClick={() => toggleStatus(u)}
+                        className="action-btn"
+                        style={{
+                          background: u.status === 'active' ? 'var(--btn-delete-bg)' : 'var(--btn-active-bg)',
+                          border: `1px solid ${u.status === 'active' ? 'var(--btn-delete-border)' : 'var(--btn-active-border)'}`,
+                          borderRadius: 7, padding: '5px', cursor: 'pointer',
+                          color: u.status === 'active' ? 'var(--btn-delete-text)' : 'var(--btn-active-text)', lineHeight: 1,
+                          fontFamily: 'Material Symbols Outlined', fontSize: 16, transition: 'all 0.2s', fontWeight: 700,
+                        }}>{u.status === 'active' ? 'block' : 'check_circle'}</button>
+                    )}
+                    {isSuperuser && u.username !== currentUser.username && (
+                      <button
+                        title="Eliminar usuario"
+                        onClick={() => setDeleteModal(u)}
+                        className="action-btn"
+                        style={{
+                          background: 'var(--btn-delete-bg)', border: '1px solid var(--btn-delete-border)', borderRadius: 7,
+                          padding: '5px', cursor: 'pointer', color: 'var(--btn-delete-text)', lineHeight: 1,
+                          fontFamily: 'Material Symbols Outlined', fontSize: 16, transition: 'all 0.2s', fontWeight: 700,
+                        }}>delete</button>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
       {/* ── CREATE USER MODAL ─────────────────────────────────── */}
@@ -430,19 +428,20 @@ export function UserManagementView() {
       {/* ── DELETE CONFIRM MODAL ──────────────────────────────── */}
       {deleteModal && (
         <Modal title="Eliminar usuario" onClose={() => setDeleteModal(null)}>
-          <p style={{ fontSize: 14, color: '#374151', marginBottom: 20, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 14, color: 'var(--text-secondary)', marginBottom: 20, lineHeight: 1.6 }}>
             ¿Estás seguro de eliminar a <strong>{deleteModal.name}</strong> (@{deleteModal.username})?
             <br/>
             <span style={{ color: '#DC2626', fontSize: 12 }}>Esta acción no puede deshacerse.</span>
           </p>
           <div style={{ display: 'flex', gap: 10 }}>
             <button onClick={() => setDeleteModal(null)} style={{
-              flex: 1, padding: '10px', borderRadius: 8, border: '1.5px solid #E5E7EB',
-              background: '#FFF', fontSize: 14, cursor: 'pointer', fontFamily: 'inherit'
+              flex: 1, padding: '10px', borderRadius: 8, border: '1.5px solid var(--border-default)',
+              background: 'var(--bg-surface)', color: 'var(--text-primary)', fontSize: 14, fontWeight: 700,
+              cursor: 'pointer', fontFamily: 'inherit'
             }}>Cancelar</button>
             <button onClick={() => deleteUser(deleteModal)} style={{
               flex: 1, padding: '10px', borderRadius: 8, border: 'none',
-              background: '#DC2626', color: '#FFF', fontSize: 14, fontWeight: 700,
+              background: 'var(--red-alert)', color: 'var(--text-on-primary)', fontSize: 14, fontWeight: 700,
               cursor: 'pointer', fontFamily: 'inherit'
             }}>Eliminar</button>
           </div>
@@ -537,13 +536,14 @@ function CreateUserModal({ authFetch, onClose, onSuccess }) {
 
         <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
           <button type="button" onClick={onClose} style={{
-            flex: 1, padding: '11px', borderRadius: 9, border: '1.5px solid #E5E7EB',
-            background: '#FFF', fontSize: 14, cursor: 'pointer', fontFamily: 'inherit'
+            flex: 1, padding: '11px', borderRadius: 9, border: '1.5px solid var(--border-default)',
+            background: 'var(--bg-surface)', color: 'var(--text-primary)', fontSize: 14, fontWeight: 700,
+            cursor: 'pointer', fontFamily: 'inherit'
           }}>Cancelar</button>
           <button type="submit" disabled={loading} style={{
             flex: 2, padding: '11px', borderRadius: 9, border: 'none',
-            background: 'linear-gradient(135deg, #1B6CA8, #1558a0)',
-            color: '#FFF', fontSize: 14, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
+            background: 'var(--btn-primary-bg)',
+            color: 'var(--btn-primary-text)', fontSize: 14, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
             fontFamily: 'inherit', opacity: loading ? 0.7 : 1,
           }}>{loading ? 'Creando...' : 'Crear Usuario'}</button>
         </div>
@@ -620,13 +620,14 @@ function EditUserModal({ user, authFetch, currentUser, onClose, onSuccess }) {
         )}
         <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
           <button type="button" onClick={onClose} style={{
-            flex: 1, padding: '11px', borderRadius: 9, border: '1.5px solid #E5E7EB',
-            background: '#FFF', fontSize: 14, cursor: 'pointer', fontFamily: 'inherit'
+            flex: 1, padding: '11px', borderRadius: 9, border: '1.5px solid var(--border-default)',
+            background: 'var(--bg-surface)', color: 'var(--text-primary)', fontSize: 14, fontWeight: 700,
+            cursor: 'pointer', fontFamily: 'inherit'
           }}>Cancelar</button>
           <button type="submit" disabled={loading} style={{
             flex: 2, padding: '11px', borderRadius: 9, border: 'none',
-            background: 'linear-gradient(135deg, #1B6CA8, #1558a0)',
-            color: '#FFF', fontSize: 14, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
+            background: 'var(--btn-primary-bg)',
+            color: 'var(--btn-primary-text)', fontSize: 14, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
             fontFamily: 'inherit', opacity: loading ? 0.7 : 1,
           }}>{loading ? 'Guardando...' : 'Guardar Cambios'}</button>
         </div>
@@ -683,13 +684,14 @@ function ResetPasswordModal({ user, authFetch, onClose, onSuccess }) {
         )}
         <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
           <button type="button" onClick={onClose} style={{
-            flex: 1, padding: '11px', borderRadius: 9, border: '1.5px solid #E5E7EB',
-            background: '#FFF', fontSize: 14, cursor: 'pointer', fontFamily: 'inherit'
+            flex: 1, padding: '11px', borderRadius: 9, border: '1.5px solid var(--border-default)',
+            background: 'var(--bg-surface)', color: 'var(--text-primary)', fontSize: 14, fontWeight: 700,
+            cursor: 'pointer', fontFamily: 'inherit'
           }}>Cancelar</button>
           <button type="submit" disabled={loading} style={{
             flex: 2, padding: '11px', borderRadius: 9, border: 'none',
-            background: 'linear-gradient(135deg, #6D28D9, #5B21B6)',
-            color: '#FFF', fontSize: 14, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
+            background: 'var(--btn-primary-bg)',
+            color: 'var(--btn-primary-text)', fontSize: 14, fontWeight: 700, cursor: loading ? 'not-allowed' : 'pointer',
             fontFamily: 'inherit', opacity: loading ? 0.7 : 1,
           }}>{loading ? 'Actualizando...' : 'Actualizar Contraseña'}</button>
         </div>

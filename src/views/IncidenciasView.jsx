@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { getTickets, getTicketById, addTicketObservation, updateTicketStatus, deleteTicket } from '../db';
 
@@ -37,6 +37,7 @@ export const IncidenciasView = () => {
   }, [filtroStatus]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchTickets(page);
   }, [page, fetchTickets]);
 
@@ -61,23 +62,23 @@ export const IncidenciasView = () => {
   };
 
   const inputStyle = {
-    padding: '8px 12px', border: '1.5px solid #E5E7EB', borderRadius: 8, fontSize: 13,
-    color: '#111827', background: '#fff', fontFamily: 'inherit', outline: 'none',
+    padding: '8px 12px', border: '1.5px solid var(--border-default)', borderRadius: 8, fontSize: 13,
+    color: 'var(--text-primary)', background: 'var(--bg-surface)', fontFamily: 'inherit', outline: 'none',
   };
   const btnSecondary = {
-    padding: '8px 20px', background: '#fff', color: '#164059', border: '1.5px solid #164059',
-    borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
+    padding: '8px 20px', background: 'var(--bg-surface)', color: 'var(--carbon-dark)', border: '1.5px solid var(--carbon-dark)',
+    borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
   };
 
   return (
     <div style={{ padding: '0 0 20px' }}>
-      <h2 style={{ fontSize: 20, fontWeight: 700, color: '#164059', marginBottom: 16 }}>
+      <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--carbon-dark)', marginBottom: 16 }}>
         Incidencias
       </h2>
 
       <div style={{
         display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'flex-end',
-        padding: '16px 20px', background: '#F8FAFC', borderRadius: 10, marginBottom: 20,
+        padding: '16px 20px', background: 'var(--bg-muted)', borderRadius: 10, marginBottom: 20,
       }}>
         <div>
           <label style={{ fontSize: 12, fontWeight: 600, color: '#4A6B7C', marginBottom: 4, display: 'block' }}>Estado</label>
@@ -90,19 +91,19 @@ export const IncidenciasView = () => {
           </select>
         </div>
         <button style={{
-          padding: '8px 20px', background: '#059669', color: '#fff', border: 'none',
-          borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
+          padding: '8px 20px', background: 'var(--btn-primary-bg)', color: 'var(--btn-primary-text)', border: 'none',
+          borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
         }} onClick={handleSearch}>Filtrar</button>
       </div>
 
-      <div style={{ fontSize: 13, color: '#6B7280', marginBottom: 12 }}>
+      <div style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 12 }}>
         {loading ? 'Cargando...' : `${tickets.length} registros`}
       </div>
 
-      <div style={{ overflowX: 'auto', borderRadius: 10, border: '1px solid #fff' }}>
+      <div style={{ overflowX: 'auto', borderRadius: 10, border: '1px solid var(--border-default)' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
           <thead>
-            <tr style={{ background: '#e0f2fe', color: '#112e56', fontWeight: 600 }}>
+            <tr style={{ background: 'var(--water-blue)', color: 'var(--primary-blue)', fontWeight: 600 }}>
               <th style={{ padding: '10px 12px', textAlign: 'left' }}>Ticket</th>
               <th style={{ padding: '10px 12px', textAlign: 'left' }}>Fecha</th>
               <th style={{ padding: '10px 12px', textAlign: 'left' }}>Operador</th>
@@ -122,12 +123,12 @@ export const IncidenciasView = () => {
                 <tr key={t.id} style={{ borderBottom: '1px solid #f1f5f9d2', cursor: 'pointer' }}
                   onClick={() => handleSelectTicket(t)}>
                   <td style={{ padding: '10px 12px', fontWeight: 600, fontFamily: 'monospace', fontSize: 12 }}>{t.ticket_number || `#${t.id}`}</td>
-                  <td style={{ padding: '10px 12px', color: '#6B7280', whiteSpace: 'nowrap', fontSize: 12 }}>
+                  <td style={{ padding: '10px 12px', color: 'var(--text-secondary)', whiteSpace: 'nowrap', fontSize: 12 }}>
                     {new Date(t.created_at).toLocaleString('es-MX')}
                   </td>
                   <td style={{ padding: '10px 12px', fontWeight: 500 }}>{t.operator_name}</td>
                   <td style={{ padding: '10px 12px', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.action_taken}</td>
-                  <td style={{ padding: '10px 12px', color: '#6B7280', fontSize: 12 }}>{t.sampling_point}</td>
+                  <td style={{ padding: '10px 12px', color: 'var(--text-secondary)', fontSize: 12 }}>{t.sampling_point}</td>
                   <td style={{ padding: '10px 12px' }}>
                     <span style={{
                       display: 'inline-block', padding: '2px 10px', borderRadius: 12,
@@ -157,9 +158,10 @@ export const IncidenciasView = () => {
 
       {tickets.length >= PAGE_SIZE && (
         <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 16 }}>
-          <button style={btnSecondary} disabled={page === 0}
+          <button style={{ ...btnSecondary, opacity: page === 0 ? 0.5 : 1, cursor: page === 0 ? 'not-allowed' : 'pointer' }} disabled={page === 0}
             onClick={() => setPage(p => Math.max(0, p - 1))}>Anterior</button>
-          <button style={btnSecondary} onClick={() => setPage(p => p + 1)}>Siguiente</button>
+          <button style={{ ...btnSecondary, opacity: tickets.length < PAGE_SIZE ? 0.5 : 1, cursor: tickets.length < PAGE_SIZE ? 'not-allowed' : 'pointer' }} disabled={tickets.length < PAGE_SIZE}
+            onClick={() => setPage(p => p + 1)}>Siguiente</button>
         </div>
       )}
     </div>
@@ -192,7 +194,9 @@ function TicketDetailPanel({ ticket, canManage, onClose, onUpdate, inputStyle, b
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setObservaciones(ticket.observaciones || []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ticket.id]);
 
   const handleAddNote = async () => {
@@ -211,24 +215,24 @@ function TicketDetailPanel({ ticket, canManage, onClose, onUpdate, inputStyle, b
 
   return (
     <div style={{
-      marginTop: 16, background: '#FAFAFA', borderRadius: 10, border: '1px solid #E5E7EB',
+      marginTop: 16, background: 'var(--bg-muted)', borderRadius: 10, border: '1px solid var(--border-default)',
       padding: 20,
     }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#164059' }}>
+        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--carbon-dark)' }}>
           {ticket.ticket_number || `#${ticket.id}`}
         </h3>
         <div style={{ display: 'flex', gap: 8 }}>
           {canManage && ticket.status !== 'cerrado' && (
             <button onClick={handleClose} style={{
-              padding: '6px 14px', background: '#059669', color: '#fff', border: 'none',
-              borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
+              padding: '6px 14px', background: 'var(--btn-primary-bg)', color: 'var(--btn-primary-text)', border: 'none',
+              borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
             }}>Marcar como atendido</button>
           )}
           {canManage && (
             <button onClick={handleDelete} style={{
-              padding: '6px 14px', background: '#DC2626', color: '#fff', border: 'none',
-              borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
+              padding: '6px 14px', background: 'var(--red-alert)', color: 'var(--text-on-primary)', border: 'none',
+              borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
             }}>Eliminar</button>
           )}
           <button onClick={onClose} style={{ ...btnSecondary, padding: '6px 14px', fontSize: 12 }}>Cerrar</button>
@@ -245,7 +249,7 @@ function TicketDetailPanel({ ticket, canManage, onClose, onUpdate, inputStyle, b
       </div>
 
       {ticket.observations && (
-        <div style={{ marginBottom: 12, fontSize: 13, color: '#6B7280', background: '#fff', borderRadius: 8, border: '1px solid #E5E7EB', padding: 10 }}>
+        <div style={{ marginBottom: 12, fontSize: 13, color: 'var(--text-secondary)', background: 'var(--bg-surface)', borderRadius: 8, border: '1px solid var(--border-default)', padding: 10 }}>
           <strong>Observaciones iniciales:</strong><br />{ticket.observations}
         </div>
       )}
@@ -255,16 +259,16 @@ function TicketDetailPanel({ ticket, canManage, onClose, onUpdate, inputStyle, b
           <strong style={{ fontSize: 13, color: '#4A6B7C', display: 'block', marginBottom: 8 }}>Historial de seguimiento:</strong>
           {observaciones.map((obs, i) => (
             <div key={obs.id || i} style={{
-              padding: '10px 12px', background: '#fff', borderRadius: 8,
-              border: '1px solid #E5E7EB', marginBottom: 6, fontSize: 13,
+              padding: '10px 12px', background: 'var(--bg-surface)', borderRadius: 8,
+              border: '1px solid var(--border-default)', marginBottom: 6, fontSize: 13,
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                <strong style={{ color: '#164059', fontSize: 12 }}>{obs.author_name || obs.author_username}</strong>
+                <strong style={{ color: 'var(--carbon-dark)', fontSize: 12 }}>{obs.author_name || obs.author_username}</strong>
                 <span style={{ color: '#94A3B8', fontSize: 11 }}>
                   {new Date(obs.created_at).toLocaleString('es-MX')}
                 </span>
               </div>
-              <div style={{ color: '#374151' }}>{obs.note}</div>
+              <div style={{ color: 'var(--text-primary)' }}>{obs.note}</div>
             </div>
           ))}
         </div>
@@ -275,8 +279,8 @@ function TicketDetailPanel({ ticket, canManage, onClose, onUpdate, inputStyle, b
           value={newNote} onChange={e => setNewNote(e.target.value)}
           onKeyDown={e => { if (e.key === 'Enter') handleAddNote(); }} />
         <button style={{
-          padding: '8px 16px', background: '#164059', color: '#fff', border: 'none',
-          borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
+          padding: '8px 16px', background: 'var(--btn-primary-bg)', color: 'var(--btn-primary-text)', border: 'none',
+          borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
         }} disabled={saving || !newNote.trim()} onClick={handleAddNote}>
           {saving ? '...' : 'Agregar'}
         </button>

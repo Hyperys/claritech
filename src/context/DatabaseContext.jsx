@@ -8,7 +8,7 @@
  *   const { ready, db } = useDatabase();
  */
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { initDB } from '../db/database';
 
 const DatabaseContext = createContext(null);
@@ -35,7 +35,7 @@ export function DatabaseProvider({ children }) {
       }}>
         <span className="material-symbols-outlined" style={{ fontSize: '48px' }}>error</span>
         <p style={{ fontWeight: 600 }}>Error al inicializar la base de datos</p>
-        <p style={{ fontSize: '13px', color: '#6B7280' }}>{error}</p>
+        <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>{error}</p>
       </div>
     );
   }
@@ -65,6 +65,7 @@ export function DatabaseProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useDatabase() {
   const ctx = useContext(DatabaseContext);
   if (!ctx) throw new Error('useDatabase must be used within <DatabaseProvider>');

@@ -1,4 +1,3 @@
-import React from 'react';
 
 export const Modal = ({ active, onClose, onConfirm, data }) => {
   return (

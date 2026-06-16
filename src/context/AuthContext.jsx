@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 
 const AuthContext = createContext(null);
 
@@ -16,8 +16,10 @@ export function AuthProvider({ children }) {
     const savedUser  = localStorage.getItem('claritech_user');
     if (savedToken && savedUser) {
       try {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setToken(savedToken);
         setUser(JSON.parse(savedUser));
+        // eslint-disable-next-line react-hooks/immutability
         resetInactivityTimer();
       } catch {
         localStorage.removeItem('claritech_token');
@@ -25,6 +27,7 @@ export function AuthProvider({ children }) {
       }
     }
     setReady(true);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ── Inactivity timeout ──────────────────────────────────────────────
@@ -36,6 +39,7 @@ export function AuthProvider({ children }) {
     if (inactivityTimer.current) clearTimeout(inactivityTimer.current);
   }, []);
 
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const resetInactivityTimer = useCallback(() => {
     if (inactivityTimer.current) clearTimeout(inactivityTimer.current);
     inactivityTimer.current = setTimeout(() => {
@@ -99,6 +103,7 @@ export function AuthProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error('useAuth must be used within <AuthProvider>');

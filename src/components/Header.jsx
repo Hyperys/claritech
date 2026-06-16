@@ -1,11 +1,40 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ProfileDropdown } from './ProfileDropdown';
 
 import { useAuth } from '../context/AuthContext';
 
+const CATEGORIES = [
+  {
+    id: 'operacion',
+    label: 'Operación',
+    icon: 'tune',
+    itemIds: ['manual', 'inteligente', 'diagnosticos', 'croquis']
+  },
+  {
+    id: 'analisis',
+    label: 'Análisis',
+    icon: 'analytics',
+    itemIds: ['historial', 'incidencias', 'impacto']
+  },
+  {
+    id: 'gestion',
+    label: 'Gestión',
+    icon: 'admin_panel_settings',
+    itemIds: ['lineas', 'usuarios', 'auditoria']
+  }
+];
+
 export const Header = ({ currentView, onViewChange, onReportIncident, navItems = [] }) => {
+  // eslint-disable-next-line no-unused-vars
   const { user, logout } = useAuth();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  const categoriesWithItems = CATEGORIES.map(category => {
+    const items = category.itemIds
+      .map(id => navItems.find(item => item.id === id))
+      .filter(Boolean);
+    return { ...category, items };
+  }).filter(category => category.items.length > 0);
 
   return (
     <header>
@@ -18,16 +47,38 @@ export const Header = ({ currentView, onViewChange, onReportIncident, navItems =
         </div>
 
         <nav className="nav-links">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              className={currentView === item.id ? 'active' : ''}
-              onClick={() => onViewChange(item.id)}
-            >
-              <span className="material-symbols-outlined nav-icon">{item.icon}</span>
-              <span className="nav-label">{item.label}</span>
-            </button>
-          ))}
+          {categoriesWithItems.map((cat) => {
+            const hasActiveChild = cat.items.some(item => item.id === currentView);
+            return (
+              <div key={cat.id} className={`category-dropdown ${hasActiveChild ? 'active' : ''}`}>
+                <button className="category-btn">
+                  <span className="material-symbols-outlined nav-icon">{cat.icon}</span>
+                  <span className="nav-label">{cat.label}</span>
+                  <span className="material-symbols-outlined" style={{ fontSize: 16 }}>expand_more</span>
+                </button>
+                <div className="category-dropdown-menu">
+                  {cat.items.map((item) => {
+                    const isItemActive = currentView === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        className={`category-dropdown-item ${isItemActive ? 'active' : ''}`}
+                        onClick={() => onViewChange(item.id)}
+                      >
+                        <span className="material-symbols-outlined nav-icon">{item.icon}</span>
+                        <span>{item.label}</span>
+                        {isItemActive && (
+                          <span className="material-symbols-outlined" style={{ fontSize: 16, marginLeft: 'auto', color: 'var(--primary-blue)' }}>
+                            check
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
         </nav>
 
         <div

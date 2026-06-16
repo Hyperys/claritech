@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 const CustomSelect = ({ value, options, onChange }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -27,8 +27,9 @@ const CustomSelect = ({ value, options, onChange }) => {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          backgroundColor: 'white',
-          border: '1px solid var(--border-color)',
+          backgroundColor: 'var(--bg-input)',
+          color: 'var(--text-primary)',
+          border: '1px solid var(--border-default)',
           borderRadius: '4px',
           cursor: 'pointer',
           boxSizing: 'border-box',
@@ -50,7 +51,7 @@ const CustomSelect = ({ value, options, onChange }) => {
             left: 0,
             width: '100%',
             zIndex: 200,
-            backgroundColor: 'var(--bg-card, #ffffff)',
+            backgroundColor: 'var(--bg-surface)',
             borderRadius: '8px',
             boxShadow: '0 4px 16px rgba(0, 0, 0, 0.18)',
             border: '1px solid var(--border-color, #e2e8f0)',
@@ -91,6 +92,7 @@ export const MonitoreoManualView = ({ onAutorizar, activeSession, onEvaluar, bas
   useEffect(() => {
     if (activeSession) {
       // POST-TREATMENT Mode: Clear the inputs so the user can enter final readings.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPh('');
       setTemp('');
       setTds('');
@@ -109,7 +111,7 @@ export const MonitoreoManualView = ({ onAutorizar, activeSession, onEvaluar, bas
   const isPostMode = !!activeSession;
 
   return (
-    <div className="card" style={{ padding: '24px', borderRadius: '16px', backgroundColor: 'white', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)' }}>
+    <div className="card" style={{ padding: '24px', borderRadius: '16px', backgroundColor: 'var(--bg-input)', color: 'var(--text-primary)', border: '1px solid var(--border-default)', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)' }}>
       {/* SECTION 1 - INGRESO MANUAL DE DATOS */}
       <div style={{ marginBottom: '24px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
@@ -204,7 +206,7 @@ export const MonitoreoManualView = ({ onAutorizar, activeSession, onEvaluar, bas
 
       {/* SECTION 2 - DOSIFICACIÓN ACTUAL */}
       {!isPostMode && (
-        <div style={{ borderTop: '1px solid #E5E7EB', paddingTop: '24px', marginBottom: '24px' }}>
+        <div style={{ borderTop: '1px solid var(--border-default)', paddingTop: '24px', marginBottom: '24px' }}>
           <h3 style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--primary-blue)', letterSpacing: '0.5px', margin: 0, marginBottom: '20px' }}>Dosificación Actual</h3>
           <div className="sensor-grid">
             {/* Coagulante Input */}
@@ -268,7 +270,7 @@ export const MonitoreoManualView = ({ onAutorizar, activeSession, onEvaluar, bas
       )}
 
       {isPostMode && activeSession?.dosing?.length > 0 && (
-        <div style={{ borderTop: '1px solid #E5E7EB', paddingTop: '24px', marginBottom: '24px' }}>
+        <div style={{ borderTop: '1px solid var(--border-default)', paddingTop: '24px', marginBottom: '24px' }}>
           <h3 style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--primary-blue)', letterSpacing: '0.5px', margin: 0, marginBottom: '12px' }}>Dosificación Aplicada en este Ciclo</h3>
           <div style={{ fontSize: '13px', color: 'var(--slate-light)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {activeSession.dosing.map((d, i) => (

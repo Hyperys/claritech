@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { getPipelinePrediction } from '../db';
 
 const CONFIANZA_COLOR = { alta: '#10B981', media: '#F59E0B', baja: '#EF4444' };

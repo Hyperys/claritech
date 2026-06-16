@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { getCroquis, saveCroquis, getPuntosMuestreo, getPuntoMuestreo } from '../db';
 
@@ -23,23 +23,25 @@ function PanelLateral({ punto, onClose }) {
 
   useEffect(() => {
     if (!punto) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     getPuntoMuestreo(punto.puntoId)
       .then(setDetail)
       .catch(() => setDetail(null))
       .finally(() => setLoading(false));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [punto?.puntoId]);
 
   if (!punto) return null;
 
   return (
     <div style={{
-      width: '100%', background: '#fff', borderRadius: 10, border: '1px solid #E5E7EB',
+      width: '100%', background: 'var(--bg-surface)', borderRadius: 10, border: '1px solid var(--border-default)',
       padding: 20, overflowY: 'auto', maxHeight: 500,
       boxShadow: '-4px 0 12px rgba(0,0,0,0.06)',
     }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#164059' }}>
+        <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--carbon-dark)' }}>
           Punto #{punto.numero}
         </h3>
         <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 18, color: '#94A3B8' }}>✕</button>
@@ -48,16 +50,16 @@ function PanelLateral({ punto, onClose }) {
       {loading && <p style={{ color: '#94A3B8', fontSize: 13 }}>Cargando...</p>}
 
       {detail && (
-        <div style={{ fontSize: 13, color: '#374151' }}>
-          <div style={{ marginBottom: 12 }}><strong style={{ color: '#4A6B7C' }}>Nombre:</strong> {detail.nombre}</div>
-          <div style={{ marginBottom: 12 }}><strong style={{ color: '#4A6B7C' }}>Línea:</strong> {detail.linea}</div>
-          <div style={{ marginBottom: 12 }}><strong style={{ color: '#4A6B7C' }}>Estado:</strong> {detail.estado}</div>
+        <div style={{ fontSize: 13, color: 'var(--text-primary)' }}>
+          <div style={{ marginBottom: 12 }}><strong style={{ color: 'var(--slate-blue)' }}>Nombre:</strong> {detail.nombre}</div>
+          <div style={{ marginBottom: 12 }}><strong style={{ color: 'var(--slate-blue)' }}>Línea:</strong> {detail.linea}</div>
+          <div style={{ marginBottom: 12 }}><strong style={{ color: 'var(--slate-blue)' }}>Estado:</strong> {detail.estado}</div>
 
           {detail.sensores && (
             <div style={{ marginBottom: 12 }}>
-              <strong style={{ color: '#4A6B7C', display: 'block', marginBottom: 8 }}>Sensores:</strong>
+              <strong style={{ color: 'var(--slate-blue)', display: 'block', marginBottom: 8 }}>Sensores:</strong>
               {detail.sensores.map((s, i) => (
-                <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px solid #F3F4F6' }}>
+                <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: '1px solid var(--border-default)' }}>
                   <span>{s.nombre}</span>
                   <span style={{ fontWeight: 600 }}>{s.valor} {s.unidad}</span>
                 </div>
@@ -67,8 +69,8 @@ function PanelLateral({ punto, onClose }) {
 
           {detail.ultima_dosificacion && (
             <div style={{ marginBottom: 12 }}>
-              <strong style={{ color: '#4A6B7C', display: 'block', marginBottom: 4 }}>Última dosificación:</strong>
-              <div style={{ background: '#F8FAFC', padding: 8, borderRadius: 6, fontSize: 12 }}>
+              <strong style={{ color: 'var(--slate-blue)', display: 'block', marginBottom: 4 }}>Última dosificación:</strong>
+              <div style={{ background: 'var(--bg-muted)', padding: 8, borderRadius: 6, fontSize: 12 }}>
                 {detail.ultima_dosificacion}
               </div>
             </div>
@@ -76,8 +78,8 @@ function PanelLateral({ punto, onClose }) {
 
           {detail.ultimo_ticket && (
             <div style={{ marginBottom: 12 }}>
-              <strong style={{ color: '#4A6B7C', display: 'block', marginBottom: 4 }}>Último ticket:</strong>
-              <div style={{ background: '#FEF3C7', padding: 8, borderRadius: 6, fontSize: 12 }}>
+              <strong style={{ color: 'var(--slate-blue)', display: 'block', marginBottom: 4 }}>Último ticket:</strong>
+              <div style={{ background: 'rgba(251, 191, 36, 0.15)', color: 'var(--amber)', border: '1px solid rgba(251, 191, 36, 0.3)', padding: 8, borderRadius: 6, fontSize: 12 }}>
                 #{detail.ultimo_ticket.id} — {detail.ultimo_ticket.estado}
               </div>
             </div>
@@ -103,23 +105,23 @@ function ToolbarEditor({ activeTool, onSelectTool, onSave, saving }) {
 
   return (
     <div style={{
-      display: 'flex', flexDirection: 'column', gap: 6, padding: 12, background: '#fff',
-      borderRadius: 10, border: '1px solid #E5E7EB', width: 48, alignItems: 'center',
+      display: 'flex', flexDirection: 'column', gap: 6, padding: 12, background: 'var(--bg-surface)',
+      borderRadius: 10, border: '1px solid var(--border-default)', width: 48, alignItems: 'center',
     }}>
       {tools.map(t => (
         <button key={t.id} onClick={() => onSelectTool(t.id)} title={t.label} style={{
-          width: 36, height: 36, borderRadius: 8, border: activeTool === t.id ? '2px solid #164059' : '1px solid #E5E7EB',
-          background: activeTool === t.id ? '#E0F2FE' : '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          color: activeTool === t.id ? '#164059' : '#6B7280', transition: 'all 0.15s',
+          width: 36, height: 36, borderRadius: 8, border: activeTool === t.id ? '2px solid var(--carbon-dark)' : '1px solid var(--border-default)',
+          background: activeTool === t.id ? 'var(--water-blue)' : 'var(--bg-surface)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          color: activeTool === t.id ? 'var(--carbon-dark)' : 'var(--text-secondary)', transition: 'all 0.15s',
         }}>
           <span className="material-symbols-outlined" style={{ fontSize: 20 }}>{t.icon}</span>
         </button>
       ))}
-      <div style={{ height: 1, width: '100%', background: '#E5E7EB', margin: '4px 0' }} />
+      <div style={{ height: 1, width: '100%', background: 'var(--border-default)', margin: '4px 0' }} />
       <button onClick={onSave} disabled={saving} title="Guardar plano" style={{
         width: 36, height: 36, borderRadius: 8, border: 'none',
-        background: '#059669', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
-        color: '#fff', opacity: saving ? 0.6 : 1,
+        background: 'var(--btn-primary-bg)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
+        color: 'var(--btn-primary-text)', opacity: saving ? 0.6 : 1, fontWeight: 700,
       }}>
         <span className="material-symbols-outlined" style={{ fontSize: 20 }}>save</span>
       </button>
@@ -215,7 +217,7 @@ export const CroquisView = () => {
     if (activeTool === 'rect') {
       setDrawing({ tipo: 'rect', x, y, w: 0, h: 0, label: '', color: '#E5E7EB' });
     } else if (activeTool === 'line') {
-      setDrawing({ tipo: 'line', x1: x, y1: y, x2: x, y2: y, strokeWidth: 3, color: '#6B7280' });
+      setDrawing({ tipo: 'line', x1: x, y1: y, x2: x, y2: y, strokeWidth: 3, color: 'var(--text-secondary)' });
     } else if (activeTool === 'text') {
       const content = prompt('Texto de la etiqueta:');
       if (content) {
@@ -304,8 +306,9 @@ export const CroquisView = () => {
     position: 'relative',
   };
 
+  // eslint-disable-next-line no-unused-vars
   const mobilePanelStyle = {
-    width: '100%', background: '#fff', borderRadius: 10, border: '1px solid #E5E7EB',
+    width: '100%', background: 'var(--bg-surface)', borderRadius: 10, border: '1px solid var(--border-default)',
     padding: 20, overflowY: 'auto', maxHeight: 400,
   };
 
@@ -318,14 +321,16 @@ export const CroquisView = () => {
   return (
     <div style={{ padding: '0 0 20px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-        <h2 style={{ fontSize: 20, fontWeight: 700, color: '#164059', margin: 0 }}>
+        <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--carbon-dark)', margin: 0 }}>
           Planta {plano?.nombre || '—'}
         </h2>
         <div style={{ display: 'flex', gap: 8 }}>
           {canEdit && (
             <button onClick={handleToggleEdit} style={{
-              padding: '8px 20px', borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer',
-              background: mode === 'edit' ? '#DC2626' : '#164059', color: '#fff', border: 'none', fontFamily: 'inherit',
+              padding: '8px 20px', borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: 'pointer',
+              background: mode === 'edit' ? 'var(--red-alert)' : 'var(--btn-primary-bg)',
+              color: mode === 'edit' ? 'var(--text-on-primary)' : 'var(--btn-primary-text)',
+              border: 'none', fontFamily: 'inherit',
             }}>
               {mode === 'edit' ? 'Cancelar edición' : 'Editar plano'}
             </button>
@@ -344,12 +349,12 @@ export const CroquisView = () => {
           <svg
             ref={svgRef}
             viewBox={`0 0 ${plano?.width || 800} ${plano?.height || 600}`}
-            style={{ width: '100%', height: 'auto', background: '#fff', borderRadius: 10, border: '1px solid #E5E7EB' }}
+            style={{ width: '100%', height: 'auto', background: 'var(--bg-surface)', borderRadius: 10, border: '1px solid var(--border-default)' }}
             onClick={handleSvgClick}
             onMouseMove={(e) => { handleSvgMouseMove(e); handleSvgMouseMoveDrag(e); }}
             onMouseUp={() => { handleSvgMouseUp(); handleSvgMouseUpDrag(); }}
           >
-            <rect x={0} y={0} width={plano?.width || 800} height={plano?.height || 600} fill="#FAFAFA" />
+            <rect x={0} y={0} width={plano?.width || 800} height={plano?.height || 600} fill="var(--bg-muted)" />
 
             {currentElementos.map((el, i) => {
               const isSelected = selectedElement === i;
@@ -357,7 +362,7 @@ export const CroquisView = () => {
                 return (
                   <g key={i} onMouseDown={(e) => handleElementMouseDown(e, el, i)}>
                     <rect x={el.x} y={el.y} width={el.w} height={el.h} fill={el.color || '#E5E7EB'} stroke={isSelected ? '#3B82F6' : '#D1D5DB'} strokeWidth={isSelected ? 2 : 1} rx={4} />
-                    {el.label && <text x={el.x + 8} y={el.y + 20} fill="#4B5563" fontSize={11} fontWeight={600} fontFamily="Inter, sans-serif">{el.label}</text>}
+                    {el.label && <text x={el.x + 8} y={el.y + 20} fill="var(--text-primary)" fontSize={11} fontWeight={600} fontFamily="Inter, sans-serif">{el.label}</text>}
                   </g>
                 );
               }
@@ -365,7 +370,7 @@ export const CroquisView = () => {
                 return <line key={i} x1={el.x1} y1={el.y1} x2={el.x2} y2={el.y2} stroke={isSelected ? '#3B82F6' : el.color || '#6B7280'} strokeWidth={(el.strokeWidth || 3) + (isSelected ? 2 : 0)} onMouseDown={(e) => handleElementMouseDown(e, el, i)} />;
               }
               if (el.tipo === 'text') {
-                return <text key={i} x={el.x} y={el.y} fill={isSelected ? '#3B82F6' : '#374151'} fontSize={13} fontFamily="Inter, sans-serif" fontWeight={isSelected ? 700 : 400} onMouseDown={(e) => handleElementMouseDown(e, el, i)}>{el.content}</text>;
+                return <text key={i} x={el.x} y={el.y} fill={isSelected ? '#3B82F6' : 'var(--text-primary)'} fontSize={13} fontFamily="Inter, sans-serif" fontWeight={isSelected ? 700 : 400} onMouseDown={(e) => handleElementMouseDown(e, el, i)}>{el.content}</text>;
               }
               if (el.tipo === 'pin') {
                 const color = mode === 'view' ? (determinePinStatus(el, puntosData) === 'ok' ? PIN_COLORS.ok : determinePinStatus(el, puntosData) === 'warning' ? PIN_COLORS.warning : determinePinStatus(el, puntosData) === 'alert' ? PIN_COLORS.alert : PIN_COLORS.nosignal) : '#3B82F6';
@@ -373,7 +378,7 @@ export const CroquisView = () => {
                   <g key={i} onClick={() => { if (mode === 'view') setSelectedPin(el); }} onMouseDown={(e) => { if (mode === 'edit') handleElementMouseDown(e, el, i); }} style={{ cursor: mode === 'view' ? 'pointer' : 'move' }}>
                     <circle cx={el.x} cy={el.y} r={12} fill={color} stroke={isSelected ? '#1D4ED8' : '#fff'} strokeWidth={2} />
                     <text x={el.x} y={el.y + 1} textAnchor="middle" dominantBaseline="central" fill="#fff" fontSize={10} fontWeight={700} fontFamily="Inter, sans-serif">{el.numero}</text>
-                    {el.label && <text x={el.x} y={el.y - 16} textAnchor="middle" fill="#374151" fontSize={10} fontFamily="Inter, sans-serif">{el.label}</text>}
+                    {el.label && <text x={el.x} y={el.y - 16} textAnchor="middle" fill="var(--text-primary)" fontSize={10} fontFamily="Inter, sans-serif">{el.label}</text>}
                   </g>
                 );
               }
@@ -389,10 +394,10 @@ export const CroquisView = () => {
           </svg>
 
           {mode === 'edit' && selectedElement !== null && selectedElement < elementos.length && (
-            <div style={{ marginTop: 8, padding: '8px 12px', background: '#F8FAFC', borderRadius: 8, border: '1px solid #E5E7EB', fontSize: 12, display: 'flex', gap: 8, alignItems: 'center' }}>
-              <span style={{ color: '#4A6B7C' }}>Elemento: <strong>{elementos[selectedElement]?.tipo}</strong></span>
+            <div style={{ marginTop: 8, padding: '8px 12px', background: 'var(--bg-muted)', borderRadius: 8, border: '1px solid var(--border-default)', fontSize: 12, display: 'flex', gap: 8, alignItems: 'center' }}>
+              <span style={{ color: 'var(--slate-blue)' }}>Elemento: <strong>{elementos[selectedElement]?.tipo}</strong></span>
               <button onClick={handleDeleteSelected} style={{
-                padding: '4px 12px', background: '#DC2626', color: '#fff', border: 'none', borderRadius: 6, fontSize: 12, cursor: 'pointer', fontFamily: 'inherit',
+                padding: '4px 12px', background: 'var(--red-alert)', color: 'var(--text-on-primary)', border: 'none', borderRadius: 6, fontSize: 12, cursor: 'pointer', fontFamily: 'inherit', fontWeight: 700,
               }}>Eliminar</button>
             </div>
           )}

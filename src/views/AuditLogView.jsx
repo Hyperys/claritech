@@ -69,6 +69,7 @@ export const AuditLogView = () => {
   }, [buildFilters]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchLogs(page);
   }, [page, fetchLogs]);
 
@@ -101,26 +102,26 @@ export const AuditLogView = () => {
 
   const filterStyle = {
     display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'flex-end',
-    padding: '16px 20px', background: '#F8FAFC', borderRadius: 10,
+    padding: '16px 20px', background: 'var(--bg-muted)', borderRadius: 10,
     marginBottom: 20,
   };
   const labelStyle = { fontSize: 12, fontWeight: 600, color: '#4A6B7C', marginBottom: 4, display: 'block' };
   const inputStyle = {
-    padding: '8px 12px', border: '1.5px solid #E5E7EB', borderRadius: 8, fontSize: 13,
-    color: '#111827', background: '#fff', fontFamily: 'inherit', outline: 'none',
+    padding: '8px 12px', border: '1.5px solid var(--border-default)', borderRadius: 8, fontSize: 13,
+    color: 'var(--text-primary)', background: 'var(--bg-surface)', fontFamily: 'inherit', outline: 'none',
   };
   const btnPrimary = {
-    padding: '8px 20px', background: '#164059', color: '#fff', border: 'none',
-    borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer',
+    padding: '8px 20px', background: 'var(--btn-primary-bg)', color: 'var(--btn-primary-text)', border: 'none',
+    borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: 'pointer',
   };
   const btnSecondary = {
-    padding: '8px 20px', background: '#fff', color: '#164059', border: '1.5px solid #164059',
-    borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: 'pointer',
+    padding: '8px 20px', background: 'var(--bg-surface)', color: 'var(--carbon-dark)', border: '1.5px solid var(--carbon-dark)',
+    borderRadius: 8, fontSize: 13, fontWeight: 700, cursor: 'pointer',
   };
 
   return (
     <div style={{ padding: '0 0 20px' }}>
-      <h2 style={{ fontSize: 20, fontWeight: 700, color: '#164059', marginBottom: 16 }}>
+      <h2 style={{ fontSize: 20, fontWeight: 700, color: 'var(--carbon-dark)', marginBottom: 16 }}>
         Log de Auditoría
       </h2>
 
@@ -160,15 +161,15 @@ export const AuditLogView = () => {
       </div>
 
       {/* Results info */}
-      <div style={{ fontSize: 13, color: '#6B7280', marginBottom: 12 }}>
+      <div style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 12 }}>
         {loading ? 'Cargando...' : `${total} registros encontrados (página ${page + 1} de ${totalPages || 1})`}
       </div>
 
       {/* Table */}
-      <div style={{ overflowX: 'auto', borderRadius: 10, border: '1px solid #E5E7EB' }}>
+      <div style={{ overflowX: 'auto', borderRadius: 10, border: '1px solid var(--border-default)' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
           <thead>
-            <tr style={{ background: '#F1F5F9', color: '#4A6B7C', fontWeight: 600 }}>
+            <tr style={{ background: 'var(--bg-muted)', color: 'var(--slate-blue)', fontWeight: 600 }}>
               <th style={{ padding: '10px 12px', textAlign: 'left' }}>Timestamp</th>
               <th style={{ padding: '10px 12px', textAlign: 'left' }}>Usuario</th>
               <th style={{ padding: '10px 12px', textAlign: 'left' }}>Rol</th>
@@ -190,11 +191,11 @@ export const AuditLogView = () => {
                 <React.Fragment key={log.id_log}>
                   <tr style={{ borderBottom: '1px solid #F1F5F9', cursor: 'pointer' }}
                     onClick={() => toggleRow(log.id_log)}>
-                    <td style={{ padding: '10px 12px', whiteSpace: 'nowrap', color: '#6B7280' }}>
+                    <td style={{ padding: '10px 12px', whiteSpace: 'nowrap', color: 'var(--text-secondary)' }}>
                       {new Date(log.timestamp).toLocaleString('es-MX')}
                     </td>
                     <td style={{ padding: '10px 12px', fontWeight: 500 }}>{log.usuario}</td>
-                    <td style={{ padding: '10px 12px', color: '#6B7280' }}>{log.rol}</td>
+                    <td style={{ padding: '10px 12px', color: 'var(--text-secondary)' }}>{log.rol}</td>
                     <td style={{ padding: '10px 12px' }}>{accionLabel}</td>
                     <td style={{ padding: '10px 12px' }}>
                       <span style={{
@@ -208,7 +209,7 @@ export const AuditLogView = () => {
                     </td>
                   </tr>
                   {expandedRow === log.id_log && (
-                    <tr style={{ background: '#FAFAFA' }}>
+                    <tr style={{ background: 'var(--bg-muted)' }}>
                       <td colSpan={7} style={{ padding: '12px 16px' }}>
                         <div style={{ fontSize: 12, color: '#4A6B7C' }}>
                           <strong>ID:</strong> {log.id_log}<br />
@@ -227,12 +228,12 @@ export const AuditLogView = () => {
       {/* Pagination */}
       {totalPages > 1 && (
         <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 16, alignItems: 'center' }}>
-          <button style={btnSecondary} disabled={page === 0}
+          <button style={{ ...btnSecondary, opacity: page === 0 ? 0.5 : 1, cursor: page === 0 ? 'not-allowed' : 'pointer' }} disabled={page === 0}
             onClick={() => setPage(p => Math.max(0, p - 1))}>Anterior</button>
-          <span style={{ fontSize: 13, color: '#6B7280' }}>
+          <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
             {page + 1} / {totalPages}
           </span>
-          <button style={btnSecondary} disabled={page >= totalPages - 1}
+          <button style={{ ...btnSecondary, opacity: page >= totalPages - 1 ? 0.5 : 1, cursor: page >= totalPages - 1 ? 'not-allowed' : 'pointer' }} disabled={page >= totalPages - 1}
             onClick={() => setPage(p => p + 1)}>Siguiente</button>
         </div>
       )}

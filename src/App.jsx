@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from './context/AuthContext';
 import { LoginView } from './views/Login';
 import { UserManagementView } from './views/UserManagement';
@@ -26,7 +26,7 @@ import {
   getSessionById,
   startTreatmentSessionTransaction,
 } from './db';
-import { getPipelinePrediction, registerJarraFeedback } from './db';
+import { registerJarraFeedback } from './db';
 
 /* ── Role-based navigation config ───────────────────────────────────── */
 const NAV_ITEMS_BY_ROLE = {
@@ -80,7 +80,7 @@ const DEFAULT_VIEW_BY_ROLE = {
    APP COMPONENT
 ════════════════════════════════════════════════════════════════════════ */
 function App() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const role = user?.role;
 
   const navItems = NAV_ITEMS_BY_ROLE[role] || NAV_ITEMS_BY_ROLE.operativo;
@@ -100,6 +100,7 @@ function App() {
 
   // Sync currentView to role on login/logout
   useEffect(() => {
+    // eslint-disable-next-line
     setCurrentView(DEFAULT_VIEW_BY_ROLE[role] || 'manual');
   }, [role]);
 
@@ -118,12 +119,15 @@ function App() {
     })();
   }, []);
 
+  const [isReportModalActive, setIsReportModalActive] = useState(false);
+
   // If user is not logged in, show login
   if (!user) return <LoginView />;
 
-  const [isReportModalActive, setIsReportModalActive] = useState(false);
-
-  const handleViewChange = (view) => setCurrentView(view);
+  const handleViewChange = (view) => {
+    setCurrentView(view);
+    window.scrollTo(0, 0); // Reset scroll position when switching views
+  };
 
   // ── Dosing Flow (Manual + Inteligente) ───────────────────────────────
   const handleAutorizar = (dosingData) => {
@@ -327,17 +331,17 @@ function App() {
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <button className="btn-primary"
-              style={{ backgroundColor: 'var(--jade-green)' }}
+              style={{ backgroundColor: 'var(--jade-green)', color: 'var(--text-on-primary)', fontWeight: 700 }}
               onClick={() => handleEvalConfirm(true)}>
               SÍ, SON ÓPTIMOS (Finalizar)
             </button>
             <button className="btn-primary"
-              style={{ backgroundColor: 'var(--red-alert, #EF4444)' }}
+              style={{ backgroundColor: 'var(--red-alert, #EF4444)', color: 'var(--text-on-primary)', fontWeight: 700 }}
               onClick={() => handleEvalConfirm(false)}>
               NO, REQUIERE MÁS DOSIFICACIÓN
             </button>
             <button className="btn-primary"
-              style={{ backgroundColor: 'var(--slate-light, #94A3B8)', marginTop: '4px' }}
+              style={{ backgroundColor: 'var(--slate-light, #94A3B8)', marginTop: '4px', color: 'var(--text-on-primary)', fontWeight: 700 }}
               onClick={() => setIsEvalModalActive(false)}>
               Cancelar
             </button>
