@@ -41,3 +41,7 @@ graphify-out/
 # Temp files & diffs
 temp_diff.txt
 recovered_diff.css
+
+# Skills folder
+skills/
+
